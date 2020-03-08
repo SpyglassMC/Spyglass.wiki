@@ -1,2 +1,2 @@
-- [Home](Home.md)
-- [Language Server Details](Language%20Server%20Details.md)
+- [Home](Home)
+- [Language Server Details](Language-Server-Details)
