@@ -1,10 +1,7 @@
-# Language Server Details
-
 Datapack Helper Plus, a VSCode extension, is also an NPM package published at [npmjs.com](https://www.npmjs.com/), served as a [language server](https://langserver.org/) for Minecraft datapacks.
 
 Since it's a language server, you can simply implement the features provided by DHP on any other modern editors. Here are all the technical details you may concern.
 
-- [Language Server Details](#language-server-details)
 - [Integrate](#integrate)
 - [Capabilities](#capabilities)
     - [Server Capabilities](#server-capabilities)

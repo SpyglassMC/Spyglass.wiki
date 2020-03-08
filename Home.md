@@ -1,1 +1,5 @@
-Welcome to the datapack-language-server wiki!
+![banner.png](https://raw.githubusercontent.com/SPGoding/datapack-language-server/master/img/banner.png)
+
+Welcome to the Datapack Helper Plus wiki!
+
+You can find a summary of DHP's features at [README.md](https://github.com/SPGoding/datapack-language-server/blob/master/README.md). This wiki focuses mostly on technical details and complete introductions for verbose features.
