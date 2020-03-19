@@ -1,0 +1,47 @@
+# Rule Details
+
+⚠️ **Diagnostic**: this is a diagnostic rule used by the diagnostic feature.
+
+🔧 **Fixable**: violations of this rule can be fixed by Code Actions.
+
+Enforce the values in a block state to be sorted by the keys alphabetically.
+
+- (true)
+
+# Examples
+
+## Default
+
+```json
+{
+    "blockStateSortKeys": null
+}
+```
+
+### 👍 Good
+```mcfunction
+setblock ~ ~ ~ minecraft:stone_button[face=ceiling,powered=true]
+setblock ~ ~ ~ minecraft:stone_button[powered=true,face=ceiling]
+```
+
+## True
+
+```json
+{
+    "blockStateSortKeys": ["warning", true]
+}
+```
+
+### 👍 Good
+```mcfunction
+setblock ~ ~ ~ minecraft:stone_button[face=ceiling,powered=true]
+```
+
+### 👎 Bad
+```mcfunction
+setblock ~ ~ ~ minecraft:stone_button[powered=true,face=ceiling]
+```
+
+# Version
+
+This rule was introduced in DHP [2.0.0](https://github.com/SPGoding/datapack-language-server/releases/tag/v2.0.0).

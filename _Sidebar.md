@@ -1,2 +1,6 @@
 - [Home](Home)
 - [Language Server Details](Language-Server-Details)
+- Configuration
+    - [Stylistic Rules](Stylistic-Rules)
+- About
+    - [Privacy Policy](Privacy-Policy)
