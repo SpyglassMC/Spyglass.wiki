@@ -4,7 +4,7 @@
 
 🔧 **Fixable**: violations of this rule can be fixed by Code Actions.
 
-Use boolean literals to represent boolean-like NBT bytes.
+Whether to use boolean literals to represent boolean-like NBT bytes or not.
 
 - (false): always use numbers to represent byte values.
 - (true): use `true` and `false` to represent `1b` and `0b` in boolean-like byte values, respectively.
@@ -22,7 +22,7 @@ Use boolean literals to represent boolean-like NBT bytes.
 ### 👍 Good
 ```mcfunction
 summon minecraft:armor_stand ~ ~ ~ {Invisible: 1b}
-summon minecraft:cat ~ ~ ~ {CollarColor: 5b}
+summon minecraft:cat ~ ~ ~ {CollarColor: 1b}
 ```
 
 ### 👎 Bad
@@ -42,7 +42,7 @@ summon minecraft:cat ~ ~ ~ {CollarColor: true}
 ### 👍 Good
 ```mcfunction
 summon minecraft:armor_stand ~ ~ ~ {Invisible: true}
-summon minecraft:cat ~ ~ ~ {CollarColor: 5b}
+summon minecraft:cat ~ ~ ~ {CollarColor: 1b}
 ```
 
 ### 👎 Bad
@@ -63,7 +63,7 @@ summon minecraft:cat ~ ~ ~ {CollarColor: true}
 ```mcfunction
 summon minecraft:armor_stand ~ ~ ~ {Invisible: 1b}
 summon minecraft:armor_stand ~ ~ ~ {Invisible: true}
-summon minecraft:cat ~ ~ ~ {CollarColor: 5b}
+summon minecraft:cat ~ ~ ~ {CollarColor: 1b}
 summon minecraft:cat ~ ~ ~ {CollarColor: true}
 ```
 

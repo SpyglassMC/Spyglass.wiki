@@ -2,7 +2,7 @@ There are many lint rules provided by DHP for `mcfunction` files, which are put 
 
 # 🎨 Stylistic Rules
 
-These rules are used for formatting your functions to enforce a consistent style.
+These rules are used when you are formatting your functions to enforce a consistent style.
 
 - 🎨 [`blockStateBracketSpacing`](blockStateBracketSpacing)
 - 🎨 [`blockStateCommaSpacing`](blockStateCommaSpacing)
@@ -44,12 +44,14 @@ All the values of diagnostic rules should be put in an array where the first ele
 }
 ```
 
-Alternatively you can set the whole rule to `null` to disable certain rules. The severity could be one of the following values:
+The severity could be one of the following values:
 
 - `hint`: displayed as gray dash lines in VSCode.
 - `information`: displayed as blue lines in VSCode.
 - `warning`: displayed as yellow lines in VSCode.
 - `error`: displayed as red lines in VSCode.
+
+Alternatively, you can set the whole rule to `null` to disable it. 
 
 ```json
 {
@@ -59,8 +61,8 @@ Alternatively you can set the whole rule to `null` to disable certain rules. The
 
 - ⚠️ [`blockStateSortKeys`](blockStateSortKeys) 🛠️
 - ⚠️ [`idOmitDefaultNamespace`](idOmitDefaultNamespace) 🛠️
-- ⚠️ [`nameOfObjectives`](nameOfObjectives)
 - ⚠️ [`nameOfNbtCompoundTagKeys`](nameOfNbtCompoundTagKeys)
+- ⚠️ [`nameOfObjectives`](nameOfObjectives)
 - ⚠️ [`nameOfTags`](nameOfTags)
 - ⚠️ [`nameOfTeams`](nameOfTeams)
 - ⚠️ [`nbtBoolean`](nbtBoolean) 🛠️

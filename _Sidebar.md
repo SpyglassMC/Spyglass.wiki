@@ -1,6 +1,6 @@
 - [Home](Home)
 - [Language Server Details](Language-Server-Details)
 - Configuration
-    - [Stylistic Rules](Stylistic-Rules)
+    - [Lint Rules](Lint-Rules)
 - About
     - [Privacy Policy](Privacy-Policy)
