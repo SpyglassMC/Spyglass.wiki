@@ -79,7 +79,7 @@ Alternatively, you can set the whole rule to `null` to disable it.
 - ⚠️ [`selectorSortKeys`](selectorSortKeys) 🛠️
 - ⚠️ [`strictAdvancementCheck`](strictAdvancementCheck) 🛠️
 - ⚠️ [`strictBlockCheck`](strictBlockCheck)
-- ⚠️ [`strictBlockTagCheck`](strictBlockTagCheck)
+- ⚠️ [`strictBlockTagCheck`](strictBlockTagCheck) 🛠️
 - ⚠️ [`strictBossbarCheck`](strictBossbarCheck)
 - ⚠️ [`strictDimensionTypeCheck`](strictDimensionTypeCheck)
 - ⚠️ [`strictEnchantmentCheck`](strictEnchantmentCheck)
@@ -103,3 +103,5 @@ Alternatively, you can set the whole rule to `null` to disable it.
 - ⚠️ [`strictStorageCheck`](strictStorageCheck)
 - ⚠️ [`strictTagCheck`](strictTagCheck)
 - ⚠️ [`strictTeamCheck`](strictTeamCheck)
+- ⚠️ [`stringQuote`](stringQuote) 🛠️
+- ⚠️ [`stringQuoteType`](stringQuoteType) 🛠️

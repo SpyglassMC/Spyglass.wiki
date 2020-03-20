@@ -14,25 +14,6 @@ Enforce spacing around commas in entity selectors. No matter what the settings a
 
 ```json
 {
-    "selectorCommaSpacing": { "before": 0, "after": 0 }
-}
-```
-
-### 👍 Good
-```mcfunction
-kill @e[type=!minecraft:player,tag=foo]
-```
-
-### 👎 Bad
-```mcfunction
-kill @e[type=!minecraft:player, tag=foo]
-kill @e[type=!minecraft:player , tag=foo]
-```
-
-## Spacious
-
-```json
-{
     "selectorCommaSpacing": { "before": 0, "after": 1 }
 }
 ```
@@ -45,9 +26,30 @@ kill @e[type=!minecraft:player, tag=foo]
 ### 👎 Bad
 ```mcfunction
 kill @e[type=!minecraft:player,tag=foo]
+kill @e[type=!minecraft:player ,tag=foo]
 kill @e[type=!minecraft:player , tag=foo]
 ```
 
-# Version
+## Dense
+
+```json
+{
+    "selectorCommaSpacing": { "before": 0, "after": 0 }
+}
+```
+
+### 👍 Good
+```mcfunction
+kill @e[type=!minecraft:player,tag=foo]
+```
+
+### 👎 Bad
+```mcfunction
+kill @e[type=!minecraft:player, tag=foo]
+kill @e[type=!minecraft:player ,tag=foo]
+kill @e[type=!minecraft:player , tag=foo]
+```
+
+# History
 
 This rule was introduced in DHP [2.0.0](https://github.com/SPGoding/datapack-language-server/releases/tag/v2.0.0).

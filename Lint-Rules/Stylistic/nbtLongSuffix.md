@@ -4,8 +4,8 @@
 
 Enforce the suffix of NBT long tags.
 
-- (`l`)
-- (`L`)
+- (`"l"`)
+- (`"L"`)
 
 # Examples
 
@@ -45,6 +45,6 @@ summon minecraft:zombie ~ ~ ~ {DeathLootTableSeed: 1l}
 summon minecraft:zombie ~ ~ ~ {DeathLootTableSeed: 1L}
 ```
 
-# Version
+# History
 
 This rule was introduced in DHP [2.0.0](https://github.com/SPGoding/datapack-language-server/releases/tag/v2.0.0).

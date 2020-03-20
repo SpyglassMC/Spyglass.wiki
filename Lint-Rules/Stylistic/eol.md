@@ -4,9 +4,9 @@
 
 Enforce the end of line (EOL) character in `mcfunction` files.
 
-- (`auto`): use platform-specific EOL characters.
-- (`CRLF`): use `\r\n` as the EOL character.
-- (`LF`): use `\n` as the EOL character.
+- (`"auto"`): use platform-specific EOL characters.
+- (`"CRLF"`): use `\r\n` as the EOL character.
+- (`"LF"`): use `\n` as the EOL character.
 
 # Examples
 
@@ -34,6 +34,6 @@ Enforce the end of line (EOL) character in `mcfunction` files.
 }
 ```
 
-# Version
+# History
 
 This rule was introduced in DHP [2.0.0](https://github.com/SPGoding/datapack-language-server/releases/tag/v2.0.0).

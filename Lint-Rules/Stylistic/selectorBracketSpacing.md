@@ -51,6 +51,6 @@ kill @e[ ]
 kill @e[type=!minecraft:player]
 ```
 
-# Version
+# History
 
 This rule was introduced in DHP [2.0.0](https://github.com/SPGoding/datapack-language-server/releases/tag/v2.0.0).

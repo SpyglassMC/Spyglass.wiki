@@ -4,8 +4,8 @@
 
 Enforce the suffix of NBT float tags.
 
-- (`f`)
-- (`F`)
+- (`"f"`)
+- (`"F"`)
 
 # Examples
 
@@ -45,6 +45,6 @@ summon minecraft:armor_stand ~ ~ ~ {FallDistance: 2.0F}
 summon minecraft:armor_stand ~ ~ ~ {FallDistance: 2.0f}
 ```
 
-# Version
+# History
 
 This rule was introduced in DHP [2.0.0](https://github.com/SPGoding/datapack-language-server/releases/tag/v2.0.0).

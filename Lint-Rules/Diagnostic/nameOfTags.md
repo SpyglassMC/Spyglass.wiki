@@ -4,11 +4,11 @@
 
 Enforce a consistent entity tag naming convention.
 
-- (`camelCase`)
-- (`PascalCase`)
-- (`snake_case`)
-- (`SCREAMING_SNAKE_CASE`)
-- (`kebab-case`)
+- (`"camelCase"`)
+- (`"PascalCase"`)
+- (`"snake_case"`)
+- (`"SCREAMING_SNAKE_CASE"`)
+- (`"kebab-case"`)
 
 # Examples
 
@@ -50,6 +50,6 @@ tag @s add TEST_OBJECTIVE
 tag @s add test-objective
 ```
 
-# Version
+# History
 
 This rule was introduced in DHP [2.0.0](https://github.com/SPGoding/datapack-language-server/releases/tag/v2.0.0).

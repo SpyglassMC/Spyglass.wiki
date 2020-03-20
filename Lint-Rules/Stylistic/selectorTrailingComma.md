@@ -44,6 +44,6 @@ kill @e[type=!minecraft:player,tag=foo,]
 kill @e[type=!minecraft:player,tag=foo]
 ```
 
-# Version
+# History
 
 This rule was introduced in DHP [2.0.0](https://github.com/SPGoding/datapack-language-server/releases/tag/v2.0.0).

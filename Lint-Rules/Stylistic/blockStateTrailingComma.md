@@ -46,6 +46,6 @@ setblock ~ ~ ~ minecraft:stone_button[face=ceiling,]
 setblock ~ ~ ~ minecraft:stone_button[face=ceiling]
 ```
 
-# Version
+# History
 
 This rule was introduced in DHP [2.0.0](https://github.com/SPGoding/datapack-language-server/releases/tag/v2.0.0).

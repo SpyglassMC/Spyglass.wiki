@@ -6,8 +6,8 @@
 
 Whether to use boolean literals to represent boolean-like NBT bytes or not.
 
-- (false): always use numbers to represent byte values.
-- (true): use `true` and `false` to represent `1b` and `0b` in boolean-like byte values, respectively.
+- (`false`): always use numbers to represent byte values.
+- (`true`): use `true` and `false` to represent `1b` and `0b` in boolean-like byte values, respectively.
 
 # Examples
 
@@ -67,6 +67,6 @@ summon minecraft:cat ~ ~ ~ {CollarColor: 1b}
 summon minecraft:cat ~ ~ ~ {CollarColor: true}
 ```
 
-# Version
+# History
 
 This rule was introduced in DHP [2.0.0](https://github.com/SPGoding/datapack-language-server/releases/tag/v2.0.0).

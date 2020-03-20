@@ -72,6 +72,6 @@ kill @e[type=minecraft:armor_stand,nbt={ArmorItems: [{Count: 1b, id: "minecraft:
 kill @e[nbt={ArmorItems: [{Count: 1b, id: "stone"}, {}]}]
 ```
 
-# Version
+# History
 
 This rule was introduced in DHP [2.0.0](https://github.com/SPGoding/datapack-language-server/releases/tag/v2.0.0).

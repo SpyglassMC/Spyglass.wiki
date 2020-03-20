@@ -14,26 +14,6 @@ Enforce spacing around commas in block states. No matter what the settings are, 
 
 ```json
 {
-    "blockStateCommaSpacing": { "before": 0, "after": 0 }
-}
-```
-
-### 👍 Good
-```mcfunction
-setblock ~ ~ ~ minecraft:stone_button[face=ceiling,powered=true]
-```
-
-### 👎 Bad
-```mcfunction
-setblock ~ ~ ~ minecraft:stone_button[face=ceiling, powered=true]
-setblock ~ ~ ~ minecraft:stone_button[face=ceiling ,powered=true]
-setblock ~ ~ ~ minecraft:stone_button[face=ceiling , powered=true]
-```
-
-## Spacious
-
-```json
-{
     "blockStateCommaSpacing": { "before": 0, "after": 1 }
 }
 ```
@@ -50,6 +30,26 @@ setblock ~ ~ ~ minecraft:stone_button[face=ceiling ,powered=true]
 setblock ~ ~ ~ minecraft:stone_button[face=ceiling , powered=true]
 ```
 
-# Version
+## Dense
+
+```json
+{
+    "blockStateCommaSpacing": { "before": 0, "after": 0 }
+}
+```
+
+### 👍 Good
+```mcfunction
+setblock ~ ~ ~ minecraft:stone_button[face=ceiling,powered=true]
+```
+
+### 👎 Bad
+```mcfunction
+setblock ~ ~ ~ minecraft:stone_button[face=ceiling, powered=true]
+setblock ~ ~ ~ minecraft:stone_button[face=ceiling ,powered=true]
+setblock ~ ~ ~ minecraft:stone_button[face=ceiling , powered=true]
+```
+
+# History
 
 This rule was introduced in DHP [2.0.0](https://github.com/SPGoding/datapack-language-server/releases/tag/v2.0.0).

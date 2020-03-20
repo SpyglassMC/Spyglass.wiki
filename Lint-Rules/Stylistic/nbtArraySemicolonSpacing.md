@@ -45,6 +45,6 @@ summon minecraft:arrow ~ ~ ~ {Owner: [I;0, 1, 2, 3]}
 summon minecraft:arrow ~ ~ ~ {Owner: [I; 0, 1, 2, 3]}
 ```
 
-# Version
+# History
 
 This rule was introduced in DHP [2.0.0](https://github.com/SPGoding/datapack-language-server/releases/tag/v2.0.0).

@@ -4,11 +4,11 @@
 
 Enforce a consistent scoreboard objective naming convention.
 
-- (`camelCase`)
-- (`PascalCase`)
-- (`snake_case`)
-- (`SCREAMING_SNAKE_CASE`)
-- (`kebab-case`)
+- (`"camelCase"`)
+- (`"PascalCase"`)
+- (`"snake_case"`)
+- (`"SCREAMING_SNAKE_CASE"`)
+- (`"kebab-case"`)
 
 # Examples
 
@@ -50,6 +50,6 @@ scoreboard objectives add TEST_OBJECTIVE dummy
 scoreboard objectives add test-objective dummy
 ```
 
-# Version
+# History
 
 This rule was introduced in DHP [2.0.0](https://github.com/SPGoding/datapack-language-server/releases/tag/v2.0.0).

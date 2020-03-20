@@ -6,8 +6,8 @@
 
 Check the types of the NBT values.
 
-- ("strictly"): the type of your NBT values should match _exactly_ what they should be.
-- ("loosely"): bytes, shorts, longs, floats, and doubles can be written as integers as long as they are not in an NBT predicate.
+- (`"strictly"`): the type of your NBT values should match _exactly_ what they should be.
+- (`"loosely"`): bytes, shorts, longs, floats, and doubles can be written as integers as long as they are not in an NBT predicate.
 
 # Examples
 
@@ -70,6 +70,6 @@ execute if entity @e[type=minecraft:armor_stand,nbt={Invisible: 1b}]
 execute if entity @e[type=minecraft:armor_stand,nbt={Invisible: 1}]
 ```
 
-# Version
+# History
 
 This rule was introduced in DHP [2.0.0](https://github.com/SPGoding/datapack-language-server/releases/tag/v2.0.0).
