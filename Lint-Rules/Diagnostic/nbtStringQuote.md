@@ -15,7 +15,7 @@ Whether to quote string arguments or not.
 
 ```json
 {
-    "stringQuote": ["warning", true]
+    "nbtStringQuote": ["warning", true]
 }
 ```
 
@@ -34,7 +34,7 @@ summon minecraft:armor_stand ~ ~ ~ {Tags: [foo]}
 
 ```json
 {
-    "stringQuote": ["warning", false]
+    "nbtStringQuote": ["warning", false]
 }
 ```
 
@@ -53,7 +53,7 @@ summon minecraft:armor_stand ~ ~ ~ {Tags: ["foo"]}
 
 ```json
 {
-    "stringQuote": null
+    "nbtStringQuote": null
 }
 ```
 
