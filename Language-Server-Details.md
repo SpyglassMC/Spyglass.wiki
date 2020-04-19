@@ -114,6 +114,11 @@ The language server expects the client to only send requests and notifications f
 
 The client _must_ have following capabilities:
 
+- `datapackLanguageServer/checkVersion` notification: check if the version where the language server was started last time is older than current version. If so, the client _may_ show an information box indicating the user.
+    - `currentVersion`: A string. The current version of the language server.
+    - `title`: A string. If the client decides to show an information box, this title _should_ be used.
+    - `action`: A string. If the client decides to show an information box, this action _should_ be used as the title of the action.
+    - `url`: A string. If the client decides to show an information box, clicking the action _should_ open this url.
 - [`textDocument/publishDiagnostics`](https://microsoft.github.io/language-server-protocol/specifications/specification-current/#textDocument_publishDiagnostics)
 - [`window/showMessage`](https://microsoft.github.io/language-server-protocol/specifications/specification-current/#window_showMessage)
 - [`window/showMessageRequest`](https://microsoft.github.io/language-server-protocol/specifications/specification-current/#window_showMessageRequest)
@@ -126,8 +131,8 @@ Also, the client _should_ somehow provide supports for stuff marked as ⚠️ in
 
 ## Initialization options
 
-- `storagePath`: A string. Should be a path to a folder where the language server can store _workspace-specific_ cache file. The folder doesn't need to exist, but the client must ensure that the server has the permission to create, read, and write to that folder.
 - `globalStoragePath`: A string. Should be a path to a folder where the language server can store _global_ cache file, like the block definitions, registries, and nbtdocs for _Minecraft_. The folder doesn't need to exist, but the client must ensure that the server has the permission to create, read, and write to that folder.
+- `storagePath`: A string. Should be a path to a folder where the language server can store _workspace-specific_ cache file. The folder doesn't need to exist, but the client must ensure that the server has the permission to create, read, and write to that folder.
 
 ## Settings
 

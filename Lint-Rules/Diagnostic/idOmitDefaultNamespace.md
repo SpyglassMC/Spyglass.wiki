@@ -14,20 +14,21 @@ Whether or not the default namespaces in namespaced IDs should be omitted. No ma
 
 ```json
 {
-    "idOmitDefaultNamespace": ["warning", false]
+    "idOmitDefaultNamespace": null
 }
 ```
 
 ### 👍 Good
 ```mcfunction
+summon armor_stand ~ ~ ~ {ArmorItems: [{Count: 1b, id: "stone"}, {}]}
 summon minecraft:armor_stand ~ ~ ~ {ArmorItems: [{Count: 1b, id: "minecraft:stone"}, {}]}
+kill @e[type=armor_stand,nbt={ArmorItems: [{Count: 1b, id: "minecraft:stone"}, {}]}]
 kill @e[type=minecraft:armor_stand,nbt={ArmorItems: [{Count: 1b, id: "minecraft:stone"}, {}]}]
 ```
 
 ### 👎 Bad
 ```mcfunction
-summon armor_stand ~ ~ ~ {ArmorItems: [{Count: 1b, id: "stone"}, {}]}
-kill @e[type=armor_stand,nbt={ArmorItems: [{Count: 1b, id: "stone"}, {}]}]
+kill @e[nbt={ArmorItems: [{Count: 1b, id: "stone"}, {}]}]
 ```
 
 ## True
@@ -51,25 +52,24 @@ kill @e[type=minecraft:armor_stand,nbt={ArmorItems: [{Count: 1b, id: "minecraft:
 kill @e[type=armor_stand,nbt={ArmorItems: [{Count: 1b, id: "stone"}, {}]}]
 ```
 
-## Disabled
+## False
 
 ```json
 {
-    "idOmitDefaultNamespace": null
+    "idOmitDefaultNamespace": ["warning", false]
 }
 ```
 
 ### 👍 Good
 ```mcfunction
-summon armor_stand ~ ~ ~ {ArmorItems: [{Count: 1b, id: "stone"}, {}]}
 summon minecraft:armor_stand ~ ~ ~ {ArmorItems: [{Count: 1b, id: "minecraft:stone"}, {}]}
-kill @e[type=armor_stand,nbt={ArmorItems: [{Count: 1b, id: "minecraft:stone"}, {}]}]
 kill @e[type=minecraft:armor_stand,nbt={ArmorItems: [{Count: 1b, id: "minecraft:stone"}, {}]}]
 ```
 
 ### 👎 Bad
 ```mcfunction
-kill @e[nbt={ArmorItems: [{Count: 1b, id: "stone"}, {}]}]
+summon armor_stand ~ ~ ~ {ArmorItems: [{Count: 1b, id: "stone"}, {}]}
+kill @e[type=armor_stand,nbt={ArmorItems: [{Count: 1b, id: "stone"}, {}]}]
 ```
 
 # History
