@@ -5,7 +5,10 @@
     - [`#alias` Comment](Define-Comment)
     - [`#define` Comment](Alias-Comment)
 - Configuration
+    - [Env Options](Env-Options)
     - [Lint Rules](Lint-Rules)
+- Release Notes
+    - [2.0.0](Release-Notes-2.0.0)
 - Technical Detail
     - [Build](Build)
     - [Language Server Details](Language-Server-Details)
