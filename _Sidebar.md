@@ -1,6 +1,9 @@
 - [Home](Home)
-- [Language Server Details](Language-Server-Details)
+- Programming Related
+    - [Build](Build)
+    - [Language Server Details](Language-Server-Details)
 - Configuration
     - [Lint Rules](Lint-Rules)
 - About
+    - [Contact SPGoding](Contact-SPGoding)
     - [Privacy Policy](Privacy-Policy)
