@@ -1,9 +1,14 @@
 - [Home](Home)
-- Programming Related
-    - [Build](Build)
-    - [Language Server Details](Language-Server-Details)
+- Features
+    - [Code Actions](Code-Actions)
+    - [Semantic Coloring](Semantic-Coloring)
+    - [`#alias` Comment](Define-Comment)
+    - [`#define` Comment](Alias-Comment)
 - Configuration
     - [Lint Rules](Lint-Rules)
+- Technical Detail
+    - [Build](Build)
+    - [Language Server Details](Language-Server-Details)
 - About
     - [Contact SPGoding](Contact-SPGoding)
     - [Privacy Policy](Privacy-Policy)
