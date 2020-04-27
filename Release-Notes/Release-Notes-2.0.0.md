@@ -13,6 +13,7 @@
     - [New NBT validations and completions](#new-nbt-validations-and-completions)
     - [Code Actions](#code-actions)
         - [List of Code Actions](#list-of-code-actions)
+    - [New Features Settings](#new-features-settings)
     - [New Envionment Options](#new-envionment-options)
     - [`dataSource`](#datasource)
         - [Available options](#available-options)
@@ -211,6 +212,26 @@ Well, if there are any, obviously.
 | `string-unquote`                | Unquote this string                           | `"foo"`                      | `foo`                                                                                                                                          |
 | `vector-align-0.0`              | Align this vector to block origin             | `1.2 3 4`                    | `1.2 3.0 4.0`                                                                                                                                  |
 | `vector-align-0.5`              | Align this vector to block center             | `1.2 3 4`                    | `1.2 3.5 4.5`                                                                                                                                  |
+
+## New Features Settings
+
+> Wiki: https://github.com/SPGoding/datapack-language-server/wiki/Features-Settings
+
+You can now turn off unwanted features provided by DHP in settings.
+
+| Key                                      | Description                                                              |
+| ---------------------------------------- | ------------------------------------------------------------------------ |
+| `datapack.features.codeActions`          | Quickfixes and refactor actions.                                         |
+| `datapack.features.colors`               | Color information for `dust` particles and certain NBT values.           |
+| `datapack.features.completions`          | Code suggestions and completions.                                        |
+| `datapack.features.documentHighlighting` | Highlight relevant words when you hover your cursor on them.             |
+| `datapack.features.documentLinks`        | Resolving namespaced IDs as links which you can click on.                |
+| `datapack.features.foldingRanges`        | Folding ranges.                                                          |
+| `datapack.features.formatting`           | Formatting.                                                              |
+| `datapack.features.hover`                | Hover information.                                                       |
+| `datapack.features.semanticColoring`     | Semantic coloring.                                                       |
+| `datapack.features.selectionRanges`      | Selection ranges. To be honest, even myself don't know what this is.     |
+| `datapack.features.signatures`           | The signature information which shows the syntax of the current command. |
 
 ## New Envionment Options
 
