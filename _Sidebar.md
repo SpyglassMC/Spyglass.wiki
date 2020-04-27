@@ -6,6 +6,7 @@
     - [`#define` Comment](Alias-Comment)
 - Configuration
     - [Env Options](Env-Options)
+    - [Features Settings](Features-Settings)
     - [Lint Rules](Lint-Rules)
 - Release Notes
     - [2.0.0](Release-Notes-2.0.0)
