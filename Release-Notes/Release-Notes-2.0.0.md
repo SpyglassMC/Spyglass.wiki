@@ -14,8 +14,10 @@
     - [Code Actions](#code-actions)
         - [List of Code Actions](#list-of-code-actions)
     - [New Envionment Options](#new-envionment-options)
+    - [`dataSource`](#datasource)
+        - [Available options](#available-options)
         - [`dependsOnVanilla`](#dependsonvanilla)
-            - [Available options](#available-options)
+            - [Available options](#available-options-1)
         - [`exclude`](#exclude)
             - [Example](#example)
         - [`include`](#include)
@@ -30,6 +32,10 @@
 # Datapack Language Server 2.0.0
 
 After two months of working, we finally got 2.0.0!
+
+If you like this update, you can consider [contributing](https://github.com/SPGoding/datapack-language-server/blob/master/CONTRIBUTING.md)
+by [donating](https://patreon.com/SPGoding), [reporting bugs/sharing ideas](https://github.com/SPGoding/datapack-language-server/issues/new),
+or [helping localization](https://dhp.spgoding.com).
 
 # 💥 Breaking Changes
 
@@ -163,7 +169,7 @@ For language `mcfunction`:
 
 ### Q: Can I disable your semantic coloring?
 
-Yes, by either turning `editor.semanticHighlighting.enabled` or `datapack.features.semanticColoring` off in your settings.
+Yes, by turning either `editor.semanticHighlighting.enabled` or `datapack.features.semanticColoring` off in your settings.
 
 ## New NBT validations and completions
 
@@ -209,7 +215,17 @@ Well, if there are any, obviously.
 
 > Wiki: https://github.com/SPGoding/datapack-language-server/wiki/Env-Options
 
-Three new environment options were added in this version: `env.dependsOnVanilla`, `env.exclude`, and `env.include`.
+Four new environment options were added in this version: `env.dataSource`, `env.dependsOnVanilla`, `env.exclude`, and `env.include`.
+
+## `dataSource`
+
+The download source of the completion data.
+
+### Available options
+
+- `"GitHub"`: (Default) Download those data from `raw.githubusercontent.com`.
+- `"码云"`: Download those data from `gitee.com`. You can choose this if `raw.githubusercontent.com` is blocked 
+  in your country/region.
 
 ### `dependsOnVanilla`
 
@@ -299,6 +315,7 @@ Notable fixes:
 
 - [#364](https://github.com/SPGoding/datapack-language-server/issues/364) - Missing some gamerules.
 - [#415](https://github.com/SPGoding/datapack-language-server/issues/415) - The language server suspends because of unclosed NBT array tags.
+- [#427](https://github.com/SPGoding/datapack-language-server/issues/427) - Settings don't update promptly after changed.
 - Various formatter bugs.
 - Various known and unknown NBT bugs.
 - Various text component bugs.

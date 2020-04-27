@@ -4,16 +4,18 @@ which are put under the `datapack.env.*` config section.
 - [List of Options](#list-of-options)
     - [`cmdVersion`](#cmdversion)
         - [Available options](#available-options)
-    - [`dataVersion`](#dataversion)
+    - [`dataSource`](#datasource)
         - [Available options](#available-options-1)
-    - [`dependsOnVanilla`](#dependsonvanilla)
+    - [`dataVersion`](#dataversion)
         - [Available options](#available-options-2)
+    - [`dependsOnVanilla`](#dependsonvanilla)
+        - [Available options](#available-options-3)
     - [`exclude`](#exclude)
         - [Example](#example)
     - [`include`](#include)
         - [Example](#example-1)
     - [`permissionLevel`](#permissionlevel)
-        - [Available Options](#available-options-3)
+        - [Available Options](#available-options-4)
 - [History](#history)
 
 # List of Options
@@ -26,6 +28,16 @@ The command syntax version for this project.
 
 - `"1.16"`: (Default) For the latest [_Minecraft: Java Edition_ 1.16](https://minecraft.gamepedia.com/Java_Edition_1.16) snapshot.
 - `"1.15"`: For [_Minecraft: Java Edition_ 1.15.2](https://minecraft.gamepedia.com/Java_Edition_1.15.2).
+
+## `dataSource`
+
+The download source of the completion data.
+
+### Available options
+
+- `"GitHub"`: (Default) Download those data from `raw.githubusercontent.com`.
+- `"码云"`: Download those data from `gitee.com`. You can choose this if `raw.githubusercontent.com` is blocked 
+  in your country/region.
 
 ## `dataVersion`
 
@@ -97,7 +109,8 @@ This will make the language server not validate any `mcfunction` files under the
 
 ## `permissionLevel`
 
-The permission level of this projects. 
+The permission level for `mcfunction` files in this projects. Should be lower than 
+or equal to the `function-permission-level` defined in your `server.properties`. 
 
 ### Available Options
 
@@ -108,8 +121,8 @@ The permission level of this projects.
 
 # History
 
-| Version                                                                                | Description                                                                            |
-| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| [1.1.0](https://github.com/SPGoding/datapack-language-server/releases/tag/v1.1.0)      | Added `version` and `permissionLevel`.                                                 |
-| [1.13.5](https://github.com/SPGoding/datapack-language-server/releases/tag/v1.13.5)    | Added `dataVersion`.                                                                   |
-| [2.0.0](https://github.com/SPGoding/datapack-language-server/wiki/Release-Notes-2.0.0) | Added `dependsOnVanilla`, `exclude`, and `include`. Renamed `version` to `cmdVersion`. |
+| Version                                                                                | Description                                                                                          |
+| -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| [1.1.0](https://github.com/SPGoding/datapack-language-server/releases/tag/v1.1.0)      | Added `version` and `permissionLevel`.                                                               |
+| [1.13.5](https://github.com/SPGoding/datapack-language-server/releases/tag/v1.13.5)    | Added `dataVersion`.                                                                                 |
+| [2.0.0](https://github.com/SPGoding/datapack-language-server/wiki/Release-Notes-2.0.0) | Added `dataSource`, `dependsOnVanilla`, `exclude`, and `include`. Renamed `version` to `cmdVersion`. |

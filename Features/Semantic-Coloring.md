@@ -77,7 +77,7 @@ For language `mcfunction`:
 
 ### Q: Can I disable your semantic coloring?
 
-Yes, by either turning `editor.semanticHighlighting.enabled` or `datapack.features.semanticColoring` off in your settings.
+Yes, by turning either `editor.semanticHighlighting.enabled` or `datapack.features.semanticColoring` off in your settings.
 
 # History
 
