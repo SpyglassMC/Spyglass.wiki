@@ -1,35 +1,35 @@
 - [Datapack Language Server 2.0.0](#datapack-language-server-200)
 - [💥 Breaking Changes](#%f0%9f%92%a5-breaking-changes)
-    - [Dropped Old VS Code](#dropped-old-vs-code)
-    - [Settings Changes](#settings-changes)
+  - [Dropped Old VS Code](#dropped-old-vs-code)
+  - [Settings Changes](#settings-changes)
 - [✨ Features](#%e2%9c%a8-features)
-    - [Semantic Coloring](#semantic-coloring)
-        - [Q: Can I still install Arcensoth's language-mcfunction, another VS Code extension that provides syntax highlighting for mcfunctions?](#q-can-i-still-install-arcensoths-language-mcfunction-another-vs-code-extension-that-provides-syntax-highlighting-for-mcfunctions)
-        - [Q: Can I customize the colors? They are ugly!](#q-can-i-customize-the-colors-they-are-ugly)
-            - [Semantic Token Types](#semantic-token-types)
-            - [Semantic Token Modifiers](#semantic-token-modifiers)
-            - [Default Styles](#default-styles)
-        - [Q: Can I disable your semantic coloring?](#q-can-i-disable-your-semantic-coloring)
-    - [New NBT validations and completions](#new-nbt-validations-and-completions)
-    - [Code Actions](#code-actions)
-        - [List of Code Actions](#list-of-code-actions)
-    - [New Features Settings](#new-features-settings)
-    - [New Envionment Options](#new-envionment-options)
+  - [Semantic Coloring](#semantic-coloring)
+    - [Q: Can I still install Arcensoth's language-mcfunction, another VS Code extension that provides syntax highlighting for mcfunctions?](#q-can-i-still-install-arcensoths-language-mcfunction-another-vs-code-extension-that-provides-syntax-highlighting-for-mcfunctions)
+    - [Q: Can I customize the colors? They are ugly!](#q-can-i-customize-the-colors-they-are-ugly)
+      - [Semantic Token Types](#semantic-token-types)
+      - [Semantic Token Modifiers](#semantic-token-modifiers)
+      - [Default Styles](#default-styles)
+    - [Q: Can I disable your semantic coloring?](#q-can-i-disable-your-semantic-coloring)
+  - [New NBT validations and completions](#new-nbt-validations-and-completions)
+  - [Code Actions](#code-actions)
+    - [List of Code Actions](#list-of-code-actions)
+  - [New Features Settings](#new-features-settings)
+  - [New Envionment Options](#new-envionment-options)
     - [`dataSource`](#datasource)
-        - [Available options](#available-options)
-        - [`dependsOnVanilla`](#dependsonvanilla)
-            - [Available options](#available-options-1)
-        - [`exclude`](#exclude)
-            - [Example](#example)
-        - [`include`](#include)
-            - [Example](#example-1)
-    - [New `#alias` comment](#new-alias-comment)
-    - [New `#define` comment](#new-define-comment)
-    - [Support `/attribute` command](#support-attribute-command)
+      - [Available options](#available-options)
+    - [`dependsOnVanilla`](#dependsonvanilla)
+      - [Available options](#available-options-1)
+    - [`exclude`](#exclude)
+      - [Example](#example)
+    - [`include`](#include)
+      - [Example](#example-1)
+  - [New `#alias` comment](#new-alias-comment)
+  - [New `#define` comment](#new-define-comment)
+  - [Support `/attribute` command](#support-attribute-command)
 - [🐛 Bugfixes](#%f0%9f%90%9b-bugfixes)
 - [🕙 Future Plans](#%f0%9f%95%99-future-plans)
 - [💛 Thank You](#%f0%9f%92%9b-thank-you)
-    - [Looking to contribute?](#looking-to-contribute)
+  - [Looking to contribute?](#looking-to-contribute)
 
 # Datapack Language Server 2.0.0
 
@@ -239,11 +239,11 @@ You can now turn off unwanted features provided by DHP in settings.
 
 Four new environment options were added in this version: `env.dataSource`, `env.dependsOnVanilla`, `env.exclude`, and `env.include`.
 
-## `dataSource`
+### `dataSource`
 
 The download source of the completion data.
 
-### Available options
+#### Available options
 
 - `"GitHub"`: (Default) Download those data from `raw.githubusercontent.com`.
 - `"码云"`: Download those data from `gitee.com`. You can choose this if `raw.githubusercontent.com` is blocked 
