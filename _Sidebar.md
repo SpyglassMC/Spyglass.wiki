@@ -2,8 +2,8 @@
 - Features
     - [Code Actions](Code-Actions)
     - [Semantic Coloring](Semantic-Coloring)
-    - [`#alias` Comment](Define-Comment)
-    - [`#define` Comment](Alias-Comment)
+    - [`#alias` Comment](Alias-Comment)
+    - [`#define` Comment](Define-Comment)
 - Configuration
     - [Env Options](Env-Options)
     - [Features Settings](Features-Settings)
