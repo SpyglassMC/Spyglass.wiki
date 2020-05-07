@@ -79,6 +79,7 @@ Alternatively, you can set the whole rule to `null` to disable it.
 - ⚠️ [`selectorKeyQuoteType`](selectorKeyQuoteType) 🛠️
 - ⚠️ [`selectorSortKeys`](selectorSortKeys) 🛠️
 - ⚠️ [`strictAdvancementCheck`](strictAdvancementCheck) 🛠️
+- ⚠️ [`strictAttributeCheck`](strictAttributeCheck)
 - ⚠️ [`strictBlockCheck`](strictBlockCheck)
 - ⚠️ [`strictBlockTagCheck`](strictBlockTagCheck) 🛠️
 - ⚠️ [`strictBossbarCheck`](strictBossbarCheck)
