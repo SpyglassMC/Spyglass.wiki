@@ -25,55 +25,8 @@ Also, there are some drawbacks of the semantic coloring provided by the language
 
 Yes, for sure! In fact the language server doesn't provide any actual _colors_; it only provides several semantic _tokens_ that will be interpreted to different colors by your theme in VS Code.
 
-You can see VS Code's [documentation](https://github.com/microsoft/vscode/wiki/Semantic-Highlighting-Overview#as-a-theme-author-do-i-need-to-change-my-theme-to-make-it-work-with-semantic-highlighting) about how to change those colors. Hereby we provide you all the semantic token types and semantic token modifiers used by the language server:
-
-#### Semantic Token Types
-
-- `annotation`
-- `boolean`
-- `comment`
-- `entity`
-- `keyword`
-- `literal`
-- `identity`
-- `number`
-- `operator`
-- `property`
-- `string`
-- `type`
-- `variable`
-- `vector`
-
-#### Semantic Token Modifiers
-
-- `declaration`
-- `deprecated`
-- `documentation`
-- `firstArgument`
-
-#### Default Styles
-
-For language `mcfunction`:
-
-| Semantic Token Selector | TextMate Scope                         | Note                                         |
-| ----------------------- | -------------------------------------- | -------------------------------------------- |
-| `annotation`            | `markup.heading.annotation.mcfunction` | A doc comment annotation                     |
-| `boolean`               | `constant.language.boolean.mcfunction` | A boolean value                              |
-| `comment`               | N/A                                    | -                                            |
-| `entity`                | `support.class.entity.mcfunction`      | An entity or a score holder                  |
-| `keyword`               | N/A                                    | `..` in number ranges and time units         |
-| `literal`               | `keyword.other.mcfunction`             | A literal argument                           |
-| `literal.firstArgument` | `keyword.control.mcfunction`           | The first literal argument in each command   |
-| `identity`              | `entity.name.function`                 | An namespaced ID                             |
-| `number`                | N/A                                    | -                                            |
-| `operator`              | N/A                                    | `matches`, `=`, `/=`, etc.                   |
-| `property`              | N/A                                    | Map keys                                     |
-| `string`                | N/A                                    | -                                            |
-| `type`                  | N/A                                    | Item/scoreboard slots and objective criteria |
-| `variable`              | N/A                                    | Objectives, teams, and tags                  |
-| `vector`                | `constant.numeric.vector.mcfunction`   | A vector                                     |
-
-* `N/A` means that this token is a standard token and is implemented in VSCode by default.
+You can see VS Code's [documentation](https://github.com/microsoft/vscode/wiki/Semantic-Highlighting-Overview#as-a-theme-author-do-i-need-to-change-my-theme-to-make-it-work-with-semantic-highlighting) about how to change those colors.
+You can also check all the semantic token types and semantic token modifiers used by the language server on this [page](https://github.com/SPGoding/datapack-language-server/wiki/Semantic-Tokens).
 
 ### Q: Can I disable your semantic coloring?
 
