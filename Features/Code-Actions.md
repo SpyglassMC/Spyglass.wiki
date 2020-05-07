@@ -2,7 +2,7 @@
 
 Code actions is a way to provide quickfixes and refactor operations for your commands.
 
-![code-action](https://raw.githubusercontent.com/SPGoding/datapack-language-server/master/img/code-action.gif)
+![code-action](https://raw.githubusercontent.com/SPGoding/vscode-datapack-helper-plus/master/img/code-action.gif)
 
 # Toggle
 

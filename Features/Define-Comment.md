@@ -7,7 +7,7 @@ The game will treat definition comments as normal comments and simply ignore the
 
 Syntax: `#define <type: string> <value: string>`
 
-![define-comments](https://raw.githubusercontent.com/SPGoding/datapack-language-server/master/img/definition-comments.png)
+![define-comments](https://raw.githubusercontent.com/SPGoding/vscode-datapack-helper-plus/master/img/definition-comments.png)
 
 # History
 

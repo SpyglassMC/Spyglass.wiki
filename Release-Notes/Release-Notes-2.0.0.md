@@ -103,7 +103,7 @@ VS Code [1.44.0](https://code.visualstudio.com/updates/v1_44) finalized its sema
 
 We have already implemented semantic coloring for almost four months, and I can't wait for LSP anymore to get it in the production environment. So... here it comes!
 
-![semantic-coloring](https://raw.githubusercontent.com/SPGoding/datapack-language-server/master/img/semantic-coloring.png)
+![semantic-coloring](https://raw.githubusercontent.com/SPGoding/vscode-datapack-helper-plus/master/img/semantic-coloring.png)
 
 To experience this feature, please make sure that both `editor.semanticHighlighting.enabled` and `datapack.features.semanticColoring` are set to `true`.
 
@@ -194,7 +194,7 @@ Thank [Yurihaia](https://github.com/Yurihaia) for making such an awesome reposit
 The language server can now provide some code actions to help fix problems in your commands! 
 Well, if there are any, obviously.
 
-![code-action](https://raw.githubusercontent.com/SPGoding/datapack-language-server/master/img/code-action.gif)
+![code-action](https://raw.githubusercontent.com/SPGoding/vscode-datapack-helper-plus/master/img/code-action.gif)
 
 ### List of Code Actions
 
@@ -314,7 +314,7 @@ insert a different value when selected.
 
 Syntax: `#alias <parser: string> <alias: string> <value: string>`
 
-![alias-comments](https://raw.githubusercontent.com/SPGoding/datapack-language-server/master/img/alias-comments.gif)
+![alias-comments](https://raw.githubusercontent.com/SPGoding/vscode-datapack-helper-plus/master/img/alias-comments.gif)
 
 ## New `#define` comment
 

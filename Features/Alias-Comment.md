@@ -5,7 +5,7 @@ which will insert a different value when selected.
 
 Syntax: `#alias <type: string> <alias: string> <value: string>`
 
-![alias-comments](https://raw.githubusercontent.com/SPGoding/datapack-language-server/master/img/alias-comments.gif)
+![alias-comments](https://raw.githubusercontent.com/SPGoding/vscode-datapack-helper-plus/master/img/alias-comments.gif)
 
 # History
 

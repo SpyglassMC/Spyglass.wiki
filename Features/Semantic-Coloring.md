@@ -2,7 +2,7 @@
 
 Semantic coloring is a technic which can highlight your commands in different colors according to the semantic meaning of command arguments.
 
-![semantic-coloring](https://raw.githubusercontent.com/SPGoding/datapack-language-server/master/img/semantic-coloring.png)
+![semantic-coloring](https://raw.githubusercontent.com/SPGoding/vscode-datapack-helper-plus/master/img/semantic-coloring.png)
 
 # Toggle
 

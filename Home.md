@@ -1,4 +1,4 @@
-![banner.png](https://raw.githubusercontent.com/SPGoding/datapack-language-server/master/img/banner.png)
+![banner.png](https://raw.githubusercontent.com/SPGoding/vscode-datapack-helper-plus/master/img/banner.png)
 
 Welcome to the Datapack Helper Plus wiki!
 
