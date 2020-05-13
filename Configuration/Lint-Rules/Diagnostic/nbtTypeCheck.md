@@ -15,27 +15,6 @@ Check the types of the NBT values.
 
 ```json
 {
-    "nbtTypeCheck": ["warning", "strictly"]
-}
-```
-
-### 👍 Good
-```mcfunction
-summon minecraft:armor_stand ~ ~ ~ {Invisible: 1b}
-execute if entity @e[type=minecraft:armor_stand,nbt={Invisible: 1b}]
-```
-
-### 👎 Bad
-```mcfunction
-summon minecraft:armor_stand ~ ~ ~ {Invisible: "haha"}
-summon minecraft:armor_stand ~ ~ ~ {Invisible: 1}
-execute if entity @e[type=minecraft:armor_stand,nbt={Invisible: 1}]
-```
-
-## Loosely
-
-```json
-{
     "nbtTypeCheck": ["warning", "loosely"]
 }
 ```
@@ -50,6 +29,27 @@ execute if entity @e[type=minecraft:armor_stand,nbt={Invisible: 1b}]
 ### 👎 Bad
 ```mcfunction
 summon minecraft:armor_stand ~ ~ ~ {Invisible: "haha"}
+execute if entity @e[type=minecraft:armor_stand,nbt={Invisible: 1}]
+```
+
+## Strictly
+
+```json
+{
+    "nbtTypeCheck": ["warning", "strictly"]
+}
+```
+
+### 👍 Good
+```mcfunction
+summon minecraft:armor_stand ~ ~ ~ {Invisible: 1b}
+execute if entity @e[type=minecraft:armor_stand,nbt={Invisible: 1b}]
+```
+
+### 👎 Bad
+```mcfunction
+summon minecraft:armor_stand ~ ~ ~ {Invisible: "haha"}
+summon minecraft:armor_stand ~ ~ ~ {Invisible: 1}
 execute if entity @e[type=minecraft:armor_stand,nbt={Invisible: 1}]
 ```
 
@@ -72,4 +72,8 @@ execute if entity @e[type=minecraft:armor_stand,nbt={Invisible: 1}]
 
 # History
 
-This rule was introduced in DHP [2.0.0](https://github.com/SPGoding/datapack-language-server/wiki/Release-Notes-2.0.0).
+| Version                                                                                | Description                   |
+| -------------------------------------------------------------------------------------- | ----------------------------- |
+| [2.0.0](https://github.com/SPGoding/datapack-language-server/wiki/Release-Notes-2.0.0) | Firstly introduced this rule. |
+| [2.0.1](https://github.com/SPGoding/datapack-language-server/wiki/Release-Notes-2.0.1) | Change the default setting to `loosely` from `strictly`. |
+
