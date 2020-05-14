@@ -10,6 +10,7 @@
     - [Lint Rules](Lint-Rules)
 - Release Notes
     - [2.0.0](Release-Notes-2.0.0)
+    - [2.0.1](Release-Notes-2.0.1)
 - Technical Detail
     - [Build](Build)
     - [Language Server Details](Language-Server-Details)
