@@ -343,7 +343,7 @@ Notable fixes:
 - Various known and unknown NBT bugs.
 - Various text component bugs.
 
-See all known 32 bugs that are fixed in 2.0.0: [query](https://github.com/SPGoding/datapack-language-server/issues?q=is%3Aissue+milestone%3A%22Release+2.0.0%22+label%3A%22%3Abug%3A+bug%22).
+See all known 32 bugs that are fixed in 2.0.0: [query](https://github.com/SPGoding/datapack-language-server/issues?q=is%3Aissue+milestone%3A%22Release+2.0.0%22+label%3A%22%F0%9F%90%9B+bug%22+).
 
 # 🕙 Future Plans
 
