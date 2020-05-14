@@ -72,4 +72,6 @@ This project follows the [all-contributors](https://github.com/all-contributors/
 
 ## Looking to contribute?
 
-Thanks a lot! Please check [the contributing guide](https://github.com/SPGoding/datapack-language-server/blob/master/CONTRIBUTING.md) to learn more about how to contribute!
+Thanks a lot! You can consider [contributing](https://github.com/SPGoding/datapack-language-server/blob/master/CONTRIBUTING.md)
+by [donating](https://patreon.com/SPGoding), [reporting bugs/sharing ideas](https://github.com/SPGoding/datapack-language-server/issues/new),
+or [helping localization](https://dhp.spgoding.com)!
