@@ -23,7 +23,7 @@ stores the code of the [VS Code](https://code.visualstudio.com) extension.
 
 1. Go in both repositories and execute `npm i` individually, which will install the necessary node modules
    for the language server and the extension to run.
-2. Go in your local `datapack-language-server` repository, execute `npm link`.
+2. Go in your local `datapack-language-server` repository, execute `npm run build` and `npm link`.
 3. Switch to your local `vscode-datapack-helper-plus` repository, execute `npm link @spgoding/datapack-language-server`.
 
 # Test the Extension without Packaging
