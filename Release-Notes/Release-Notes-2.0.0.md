@@ -37,7 +37,7 @@ After two months of working, we finally got 2.0.0!
 
 If you like this update, you can consider [contributing](https://github.com/SPGoding/datapack-language-server/blob/master/CONTRIBUTING.md)
 by [donating](https://patreon.com/SPGoding), [reporting bugs/sharing ideas](https://github.com/SPGoding/datapack-language-server/issues/new),
-or [helping localization](https://dhp.spgoding.com).
+or [helping localization](https://l10n.spgoding.com).
 
 # 💥 Breaking Changes
 

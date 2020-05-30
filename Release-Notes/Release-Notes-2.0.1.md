@@ -1,7 +1,7 @@
 - [Datapack Language Server 2.0.1](#datapack-language-server-201)
-- [🐛 Bugfixes](#%f0%9f%90%9b-bugfixes)
-- [🕙 Future Plans](#%f0%9f%95%99-future-plans)
-- [💛 Thank You](#%f0%9f%92%9b-thank-you)
+- [🐛 Bugfixes](#-bugfixes)
+- [🕙 Future Plans](#-future-plans)
+- [💛 Thank You](#-thank-you)
   - [Looking to contribute?](#looking-to-contribute)
 
 # Datapack Language Server 2.0.1
@@ -74,4 +74,4 @@ This project follows the [all-contributors](https://github.com/all-contributors/
 
 Thanks a lot! You can consider [contributing](https://github.com/SPGoding/datapack-language-server/blob/master/CONTRIBUTING.md)
 by [donating](https://patreon.com/SPGoding), [reporting bugs/sharing ideas](https://github.com/SPGoding/datapack-language-server/issues/new),
-or [helping localization](https://dhp.spgoding.com)!
+or [helping localization](https://l10n.spgoding.com)!
