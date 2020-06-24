@@ -39,7 +39,7 @@ You can execute multiple times manually to work around this issue.
 
 ### Fix Zombified Piglin
 
-There is a new code action to convert Zombified Piglin's old ID (`zombie_pigman`) to their new ID (`zombified_pigln`).
+There is a new code action to convert Zombified Piglin's old ID (`zombie_pigman`) to their new ID (`zombified_piglin`).
 
 ## Completions
 
