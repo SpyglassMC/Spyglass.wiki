@@ -1,8 +1,8 @@
 - [Datapack Language Server 2.0.0](#datapack-language-server-200)
-- [💥 Breaking Changes](#%f0%9f%92%a5-breaking-changes)
+- [💥 Breaking Changes](#-breaking-changes)
   - [Dropped Old VS Code](#dropped-old-vs-code)
   - [Settings Changes](#settings-changes)
-- [✨ Features](#%e2%9c%a8-features)
+- [✨ Features](#-features)
   - [Semantic Coloring](#semantic-coloring)
     - [Q: Can I still install Arcensoth's language-mcfunction, another VS Code extension that provides syntax highlighting for mcfunctions?](#q-can-i-still-install-arcensoths-language-mcfunction-another-vs-code-extension-that-provides-syntax-highlighting-for-mcfunctions)
     - [Q: Can I customize the colors? They are ugly!](#q-can-i-customize-the-colors-they-are-ugly)
@@ -26,9 +26,9 @@
   - [New `#alias` comment](#new-alias-comment)
   - [New `#define` comment](#new-define-comment)
   - [Support `/attribute` command](#support-attribute-command)
-- [🐛 Bugfixes](#%f0%9f%90%9b-bugfixes)
-- [🕙 Future Plans](#%f0%9f%95%99-future-plans)
-- [💛 Thank You](#%f0%9f%92%9b-thank-you)
+- [🐛 Bugfixes](#-bugfixes)
+- [🕙 Future Plans](#-future-plans)
+- [💛 Thank You](#-thank-you)
   - [Looking to contribute?](#looking-to-contribute)
 
 # Datapack Language Server 2.0.0

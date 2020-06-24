@@ -14,8 +14,10 @@ which are put under the `datapack.env.*` config section.
         - [Example](#example)
     - [`include`](#include)
         - [Example](#example-1)
-    - [`permissionLevel`](#permissionlevel)
+    - [`language`](#language)
         - [Available Options](#available-options-4)
+    - [`permissionLevel`](#permissionlevel)
+        - [Available Options](#available-options-5)
 - [History](#history)
 
 # List of Options
@@ -107,6 +109,15 @@ This will make the language server not validate any `mcfunction` files under the
 `data/spgoding/functions/generated/` directory, except 
 `data/spgoding/functions/generated/special.mcfunction`.
 
+## `language`
+
+The language in which the texts provided by the language server should be. 
+
+### Available Options
+
+- `"Default"`: (Default) Use the same language as VS Code uses.
+- *code*:  Use the specific language.
+
 ## `permissionLevel`
 
 The permission level for `mcfunction` files in this projects. Should be lower than 
@@ -126,3 +137,4 @@ or equal to the `function-permission-level` defined in your `server.properties`.
 | [1.1.0](https://github.com/SPGoding/datapack-language-server/releases/tag/v1.1.0)      | Added `version` and `permissionLevel`.                                                               |
 | [1.13.5](https://github.com/SPGoding/datapack-language-server/releases/tag/v1.13.5)    | Added `dataVersion`.                                                                                 |
 | [2.0.0](https://github.com/SPGoding/datapack-language-server/wiki/Release-Notes-2.0.0) | Added `dataSource`, `dependsOnVanilla`, `exclude`, and `include`. Renamed `version` to `cmdVersion`. |
+| [2.1.0](https://github.com/SPGoding/datapack-language-server/wiki/Release-Notes-2.1.0) | Added `language`. |
