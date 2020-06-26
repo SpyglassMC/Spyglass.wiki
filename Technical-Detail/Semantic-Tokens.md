@@ -21,6 +21,7 @@
 - `deprecated`
 - `documentation`
 - `firstArgument`
+- `inString`
 
 # Recommended Default Style
 
@@ -48,6 +49,7 @@ For language `mcfunction`:
 
 # History
 
-| Version                                                                             | Description                                       |
-| ----------------------------------------------------------------------------------- | ------------------------------------------------- |
-| [1.13.0](https://github.com/SPGoding/datapack-language-server/releases/tag/v1.13.0) | Firstly introduced semantic tokens and modifiers. |
+| Version                                                                                | Description                                       |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| [1.13.0](https://github.com/SPGoding/datapack-language-server/releases/tag/v1.13.0)    | Firstly introduced semantic tokens and modifiers. |
+| [2.2.0](https://github.com/SPGoding/datapack-language-server/wiki/Release-Notes-2.2.0) | Added `inString` semantic modifier.               |
