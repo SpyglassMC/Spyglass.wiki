@@ -3,7 +3,7 @@
     - [Code Actions](Code-Actions)
     - [Semantic Coloring](Semantic-Coloring)
     - [`#alias` Comment](Alias-Comment)
-    - [`#define` Comment](Define-Comment)
+    - [`#declare` Comment](Declare-Comment)
 - Configuration
     - [Env Options](Env-Options)
     - [Features Settings](Features-Settings)
