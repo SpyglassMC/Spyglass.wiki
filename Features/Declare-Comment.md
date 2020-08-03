@@ -1,7 +1,8 @@
 # Introduction
 
 `#declare` comments are a way to declare a resource which can be used to compute completions, rename symbols, 
-and find references/declarations. 
+and find references/declarations. You can also use `#define` or `#register` to replace `#declare` -- they all
+work exactly the same.
 
 The game will treat declaration comments as normal comments and simply ignore them.
 
