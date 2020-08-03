@@ -38,7 +38,7 @@ Here's a table showing how to declare or define each type of resource:
 | Score Holder                 | `#declare score_holder <ID>`                          | N/A                                  |
 | Storage                      | `#declare storage <ID>`                               | N/A                                  |
 | Tag                          | `#declare tag <ID>`                                   | N/A                                  |
-| Team                         | `#declare team <ID>`                                  | N/A                                  |
+| Team                         | `#declare team <ID>`                                  | `team add <ID>`                                  |
 | Template Pool                | `#declare worldgen/template_pool <ID>`                | A template pool file.                |
 
 # History
