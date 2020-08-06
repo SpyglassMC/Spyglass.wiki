@@ -53,8 +53,7 @@ The language server protocol consists of a number of capabilities. Here's a list
     - ✅ [`textDocument/documentLink`](https://microsoft.github.io/language-server-protocol/specifications/specification-current/#textDocument_documentLink)
 - ✅ Execute command provider
     - ✅ [`workspace/executeCommand`](https://microsoft.github.io/language-server-protocol/specifications/specification-current/#workspace_executeCommand)
-    - ⚠️ Available commands
-        - `datapack.regenerateCache`: regenerate the cache file.
+    - ⚠️ Available [commands](Commands)
 - ✅ Folding range provider
     - ✅ [`textDocument/foldingRange`](https://microsoft.github.io/language-server-protocol/specifications/specification-current/#textDocument_foldingRange)
 - ✅ Hover provider
@@ -70,7 +69,7 @@ The language server protocol consists of a number of capabilities. Here's a list
     - ✅ [`textDocument/semanticTokens`]()
     - ✅ [`textDocument/semanticTokens/edits`]()
     - ✅ [`textDocument/semanticTokens/range`]()
-    - ⚠️ Semantic legend: [#308](https://github.com/SPGoding/datapack-language-server/issues/308)
+    - ⚠️ Semantic [legend](Semantic-Coloring)
 - ✅ Signature help provider
     - ✅ [`textDocument/selectionRange`](https://microsoft.github.io/language-server-protocol/specifications/specification-current/#textDocument_selectionRange)
 - ✅ Text document sync
@@ -91,7 +90,7 @@ The language server protocol consists of a number of capabilities. Here's a list
 
 # Client Requirements
 
-The language server expects the client to only send messages for documents of language id `mcfunction` and certain other files:
+The language server expects the client to only send messages for documents of language id `mcfunction`, certain JSON files, and `pack.mcmeta`:
 
 ```json
 {
