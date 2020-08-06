@@ -11,6 +11,7 @@
     - [Nested Data Pack Detection](#nested-data-pack-detection)
   - [Code Actions](#code-actions)
   - [Diagnostics](#diagnostics)
+- [🌐 Localizations](#-localizations)
 - [🐛 Bugfixes](#-bugfixes)
 - [⚡ Performance](#-performance)
 - [♻ Refactor](#-refactor)
@@ -33,6 +34,9 @@ API and are subject to change in _any_ versions.
 
 ## Programming
 
+There are some features/changes that might sound interesting to people who'd like to extend the language server or
+make the language server a dependency of their project.
+
 ### Initialization Options
 
 > Wiki: https://github.com/SPGoding/datapack-language-server/wiki/Language-Server-Details
@@ -44,11 +48,11 @@ API and are subject to change in _any_ versions.
 
 > Wiki: https://github.com/SPGoding/datapack-language-server/wiki/Plugins
 
-The language server now has support for its own plugins. Both the new IMP doc support and access modifier support 
-are injected by [built-in plugins](https://github.com/SPGoding/datapack-language-server/tree/master/plugins).
+The language server now has support for its own plugins. The support for `#accesss`, `#declare`, IMP doc,
+and access modifiers is now provided by [built-in plugins](https://github.com/SPGoding/datapack-language-server/tree/master/plugins).
 
 We are planning to collaborate with [MulverineX](https://github.com/MulverineX) to bring [Trident Language](https://github.com/Energyxxer/Trident-Language)
-support to the language server by using the new plugin system.
+support to the language server by using the new plugin system. There _is_ a long way before that, however.
 
 ## JSON Support
 
@@ -112,6 +116,10 @@ Here's a table showing how to declare or define each type of resource:
 ## Diagnostics
 
 - The language server now provides warnings when there are too many blocks affected by the `/clone` or `/fill` command.
+
+# 🌐 Localizations
+
+![](https://l10n.spgoding.com/widgets/datapack-helper-plus/-/language-server/multi-auto.svg)
 
 # 🐛 Bugfixes
 

@@ -13,8 +13,11 @@
     - [2.0.1](Release-Notes-2.0.1)
     - [2.1.0](Release-Notes-2.1.0)
 - Technical Detail
-    - [Build](Build)
     - [Language Server Details](Language-Server-Details)
+    - [Build](Build)
+    - [Commands](Commands)
+    - [Locale Codes](Locale-Codes)
+    - [Semantic Tokens](Semantic-Tokens)
 - About
     - [Contact SPGoding](Contact-SPGoding)
     - [Privacy Policy](Privacy-Policy)

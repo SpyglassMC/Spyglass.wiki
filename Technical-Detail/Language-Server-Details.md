@@ -1,10 +1,9 @@
 As a language server, you can simply implement the features provided by the datapack-language-server on any other modern editors. Here are all the technical details you may concern.
 
 - [Integrate](#integrate)
-- [Capabilities](#capabilities)
-    - [Server Capabilities](#server-capabilities)
-    - [Client Requirements](#client-requirements)
-- [Configuration](#configuration)
+- [Server Capabilities](#server-capabilities)
+- [Client Requirements](#client-requirements)
+    - [Custom Messages](#custom-messages)
     - [Initialization options](#initialization-options)
     - [Settings](#settings)
 - [References](#references)
@@ -22,9 +21,7 @@ npm i -g datapack-language-server
 
 Start the language server with the `datapack-language-server` command.
 
-# Capabilities
-
-## Server Capabilities
+# Server Capabilities
 
 The language server supports request on documents of language id `mcfunction` and `json`.
 - There's no specification for `mcfunction` files. The language server tries it best to imitate how _Minecraft_: Java Edition behaves. All inconsistencies are considerd as bugs of either the language server or _Minecraft_, and should be reported at either [Issues](https://github.com/SPGoding/datapack-language-server/issues) or [Mojira](https://bugs.mojang.com/projects/MC/summary).
@@ -85,50 +82,62 @@ The language server protocol consists of a number of capabilities. Here's a list
     - ✅ [`textDocument/didClose`](https://microsoft.github.io/language-server-protocol/specifications/specification-current/#textDocument_didClose)
 - ✅ Watch files
     - ✅ [`workspace/didChangeWatchedFiles`](https://microsoft.github.io/language-server-protocol/specifications/specification-current/#workspace_didChangeWatchedFiles)
-    - ⚠️ Here is a list of files that should be watched; glob patterns are relative from the root of workspace folders.
+    - ⚠️ Here is a list of files that _should_ be watched; glob patterns are relative from the root of workspace folders.
         - `**/data/**/*.{json,mcfunction}`: Should trigger create event, change event, and delete event.
         - `**/{data,pack.mcmeta}`: Should trigger create event and delete event. When events for these entries are received, the language server will start re-detecting data packs. The client _should not_ send change events for these entries, otherwise it would make the language server laggy.
 - ✅ Workspace
     - ✅ Multi-root workspace.
     - ✅ [`workspace/didChangeWorkspaceFolders`](https://microsoft.github.io/language-server-protocol/specifications/specification-current/#workspace_didChangeWorkspaceFolders)
 
-## Client Requirements
+# Client Requirements
 
-The language server expects the client to only send requests and notifications for documents of language id `mcfunction` and certain other files:
+The language server expects the client to only send messages for documents of language id `mcfunction` and certain other files:
 
-```typescript
+```json
 {
-    documentSelector: [
-        { language: 'mcfunction' },
-        { scheme: 'file', pattern: '**/pack.mcmeta' },
-        { scheme: 'file', pattern: '**/data/*/{advancements,dimension,dimension_type,functions,loot_tables,predicates,recipes,structures,tags,worldgen}/**/*.json' }
+    "documentSelector": [
+        { "language": "mcfunction" },
+        { "scheme": "file", "pattern": "**/pack.mcmeta" },
+        { "scheme": "file", "pattern": "**/data/*/*/**/*.json" }
     ]
 }
 ```
 
-The client _must not_ throw errors when it receives the following notifications/requests:
+The client _must not_ throw exceptions when it receives the following messages from the server:
 
-- `datapackLanguageServer/checkVersion` notification: check if the version where the language server was started last time is older than current version. If so, the client _may_ show an information box indicating the user.
-    - `currentVersion`: A string. The current version of the language server.
-    - `title`: A string. If the client decides to show an information box, this title _should_ be used.
-    - `action`: A string. If the client decides to show an information box, this action _should_ be used as the title of the action.
-    - `url`: A string. If the client decides to show an information box, clicking the action _should_ open this url.
 - [`window/showMessage`](https://microsoft.github.io/language-server-protocol/specifications/specification-current/#window_showMessage)
 - [`window/showMessageRequest`](https://microsoft.github.io/language-server-protocol/specifications/specification-current/#window_showMessageRequest)
 
-Also, the client _should_ somehow provide supports for stuff marked as ⚠️ in the [Server Capabilities section](#server-capabilities) to enjoy full features.
+Also, the client _may_ somehow provide supports for stuff marked as ⚠️ in the [Server Capabilities section](#server-capabilities) to enjoy full features provided by the server.
 
-# Configuration
+## Custom Messages
+
+The client _may_ provide support for the following custom messages that are sent from the server to the client:
+
+<!-- - `spgoding/datapack/attachCss` request: attach CSS code to specific texts to change their styles. All former attached CSS should be wiped when the client receives this request.
+    - `uri`: The URI of the text document where the CSS is attached.
+    - `attach`: An array of CSS elements to attach.
+        - _(An object)_
+            - `range`: A LSP [range](https://microsoft.github.io/language-server-protocol/specification#range). The range that the CSS should be applied to.
+            - `css`: A string. The CSS code that should be attached to the range. -->
+- `spgoding/datapack/checkServerVersion` notification: check if the version where the language server was started last time is older than current version. If so, the client _may_ show an information box indicating the user.
+    - `currentVersion`: A string. The current version of the language server.
+    - `title`: A string. If the client decides to show an information box, this title _may_ be used.
+    - `action`: A string. If the client decides to show an information box, this action _may_ be used as the title of the action button.
+    - `url`: A string. If the client decides to show an information box, clicking the action button _may_ open this URL.
 
 ## Initialization options
 
-- `globalStoragePath`: (Required) A string. Should be a path to a folder where the language server can store _global_ cache file, like the block definitions, registries, and nbtdocs for _Minecraft_. The folder doesn't need to exist, but the client must ensure that the server has the permission to create, read, and write to that folder.
+- `globalStoragePath`: (Optional) A string. Should be a path to a folder where the language server can store _global_ cache files, like the block definitions, registries, and nbtdocs for _Minecraft_. The folder doesn't need to exist, but the client _must_ ensure that the server has the permission to create, read, and write to that folder. If not specified, the language server will use the platform-specific [appdata path]([appdata-path](https://www.npmjs.com/package/appdata-path)) for the `spgoding.datapack-language-server` APP.
 - `storagePath`: (Optional) A string. Should be a path to a folder where the language server can store _workspace-specific_ cache file. The folder doesn't need to exist, but the client must ensure that the server has the permission to create, read, and write to that folder. If not specified, the cache file won't be saved and the language server need to generate it every time it starts.
-- `localeCode`: (Optional) A string, defaults to `en`. Should be a locale code that the server could use when `datapack.env.language` is set to `Default` in the config.
+- `localeCode`: (Optional) A string, defaults to `en`. Should be a locale code that the server could use when the `datapack.env.language` setting is set to `Default`. A list of acceptable locale codes can be fond [here](Locale-Codes).
+- `customCapabilities`: (Optional) An object which indicates the server what custom messages does the client support.
+    <!-- - `attachCss`: (Optional) If the client supports the custom `spgoding/datapack/attachCss` request. -->
+    - `checkServerVersion`: (Optional) If the client supports the custom `spgoding/datapack/checkServerVersion` notification.
 
 ## Settings
 
-The client's response for the `workspace/configuration` request _must_ match the `Config` interface in [`src/types/Config.ts`](https://github.com/SPGoding/datapack-language-server/blob/master/src/types/Config.ts).
+If the client indicates that it supports the `workspace/configuration` request, the response for it _must_ be a superset of the `Config` interface in [`src/types/Config.ts`](https://github.com/SPGoding/datapack-language-server/blob/master/src/types/Config.ts).
 
 # References
 
@@ -136,7 +145,7 @@ The client's response for the `workspace/configuration` request _must_ match the
 
 # History
 
-| Version                                                                                | Description                                                                                            |
-| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| ?                                                                                      | ?                                                                                                      |
-| [3.0.0](https://github.com/SPGoding/datapack-language-server/wiki/Release-Notes-3.0.0) | Supported `textDocument/declaration` request. `storagePath` is no longer required in initialization options. Added `localeCode` initialization option. |
+| Version                                                                                | Description                                                                                                                                                                                    |
+| -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ?                                                                                      | ?                                                                                                                                                                                              |
+| [3.0.0](https://github.com/SPGoding/datapack-language-server/wiki/Release-Notes-3.0.0) | Supported `textDocument/declaration` request on server.<br>Both `storagePath` and `globalStoragePath` are no longer required in the initialization options.<br>Added `localeCode` and `customCapabilities` initialization options.<br>The prefix for custom messages is changed from `datapackLanguageServer/` to `spgoding/datapack/`. |
