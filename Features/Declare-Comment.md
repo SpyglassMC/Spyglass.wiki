@@ -1,7 +1,10 @@
+- [Introduction](#introduction)
+- [History](#history)
+
 # Introduction
 
 `#declare` comments are a way to declare a resource which can be used to compute completions, rename symbols, 
-and find references/declarations. You can also use `#define` or `#register` to replace `#declare` -- they all
+and find references/declarations. You can also use `#define` to replace `#declare` -- they all
 work exactly the same.
 
 The game will treat declaration comments as normal comments and simply ignore them.
@@ -38,12 +41,12 @@ Here's a table showing how to declare or define each type of resource:
 | Score Holder                 | `#declare score_holder <ID>`                          | N/A                                  |
 | Storage                      | `#declare storage <ID>`                               | N/A                                  |
 | Tag                          | `#declare tag <ID>`                                   | N/A                                  |
-| Team                         | `#declare team <ID>`                                  | `team add <ID>`                                  |
+| Team                         | `#declare team <ID>`                                  | `team add <ID>`                      |
 | Template Pool                | `#declare worldgen/template_pool <ID>`                | A template pool file.                |
 
 # History
 
-| Version                                                                                | Description                                                                                                                       |
-| -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| [1.1.0](https://github.com/SPGoding/datapack-language-server/releases/tag/v1.1.0)      | Added `#define` comment.                                                                                                          |
-| [2.0.0](https://github.com/SPGoding/datapack-language-server/wiki/Release-Notes-2.0.0) | Renamed `#define` to `#declare`. Added `#define` and `#register` as aliases of `#declare`. All kind of resources can be declared. |
+| Version                                                                                | Description                                                                                                        |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| [1.1.0](https://github.com/SPGoding/datapack-language-server/releases/tag/v1.1.0)      | Added `#define` comment.                                                                                           |
+| [2.0.0](https://github.com/SPGoding/datapack-language-server/wiki/Release-Notes-2.0.0) | Renamed `#define` to `#declare`. Added `#define` as an alias of `#declare`. All kind of resources can be declared. |

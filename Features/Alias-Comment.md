@@ -1,3 +1,6 @@
+- [Introduction](#introduction)
+- [History](#history)
+
 # Introduction
 
 `#alias` comments are a way to define a string that will be shown in the completion list for specific arguments,

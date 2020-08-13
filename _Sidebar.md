@@ -1,6 +1,8 @@
 - [Home](Home)
 - Features
+    - [Access Modifiers](Access-Modifiers)
     - [Code Actions](Code-Actions)
+    - [IMP-Doc](IMP-Doc)
     - [Semantic Coloring](Semantic-Coloring)
     - [`#alias` Comment](Alias-Comment)
     - [`#declare` Comment](Declare-Comment)
@@ -17,6 +19,7 @@
     - [Build](Build)
     - [Commands](Commands)
     - [Locale Codes](Locale-Codes)
+    - [Plugins](Plugins)
     - [Semantic Tokens](Semantic-Tokens)
 - About
     - [Contact SPGoding](Contact-SPGoding)

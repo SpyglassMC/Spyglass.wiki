@@ -1,19 +1,22 @@
 - [Datapack Language Server 3.0.0](#datapack-language-server-300)
 - [💥 Breaking Changes](#-breaking-changes)
 - [✨ Features](#-features)
+  - [Renaming](#renaming)
   - [Programming](#programming)
     - [Initialization Options](#initialization-options)
     - [Plugin System](#plugin-system)
   - [JSON Support](#json-support)
   - [Declaration Support](#declaration-support)
+  - [IMP-Doc Support](#imp-doc-support)
+  - [Access Modifiers Support](#access-modifiers-support)
   - [Config](#config)
     - [NBT Collection Length Check](#nbt-collection-length-check)
     - [Nested Data Pack Detection](#nested-data-pack-detection)
   - [Code Actions](#code-actions)
   - [Diagnostics](#diagnostics)
 - [🌐 Localizations](#-localizations)
-- [🐛 Bugfixes](#-bugfixes)
 - [⚡ Performance](#-performance)
+- [🐛 Bugfixes](#-bugfixes)
 - [♻ Refactor](#-refactor)
 - [🕙 Future Plans](#-future-plans)
 - [💛 Thank You](#-thank-you)
@@ -22,7 +25,7 @@
 # Datapack Language Server 3.0.0
 
 This is the largest update to the language server throughout the history. Tons of handy features have been added.
-You should really [become a patreon](https://patreon.com/SPGoding) of me to support this project. Perhaps.
+You should really [sponsoring](https://github.com/sponsors/SPGoding) me to support this project. Well, perhaps.
 
 # 💥 Breaking Changes
 
@@ -31,6 +34,11 @@ as the public API of this package, _any_ other exported classes/variables/functi
 API and are subject to change in _any_ versions.
 
 # ✨ Features
+
+## Renaming
+
+The brand name of the extension family has been changed from "Datapack Helper Plus" to "Data**-**pack Helper Plus".
+I also changed all references of "datapack" in error messages to "data pack".
 
 ## Programming
 
@@ -41,29 +49,45 @@ make the language server a dependency of their project.
 
 > Wiki: https://github.com/SPGoding/datapack-language-server/wiki/Language-Server-Details
 
-- The `storagePath` initialization option is no longer required.
-- Added a new optional `localeCode` option which defaults to `en`. It should be a locale code that the server could use when `datapack.env.language` is set to `Default` in the config.
+- Both the `storagePath` and `globalStoragePath` initialization options are no longer required.
+- Added a new optional `localeCode` option which defaults to `en`. It should be a locale code that the server could 
+  use when `datapack.env.language` is set to `Default` in the config.
+- Added a new optional `customCapabilities` option to indicate which `spgoding/datapack/*` messages are supported by 
+  the client.
 
 ### Plugin System
 
 > Wiki: https://github.com/SPGoding/datapack-language-server/wiki/Plugins
 
-The language server now has support for its own plugins. The support for `#accesss`, `#declare`, IMP doc,
-and access modifiers is now provided by [built-in plugins](https://github.com/SPGoding/datapack-language-server/tree/master/plugins).
+The language server now has support for its own plugins. The language features for commands and IMP-Doc are now 
+provided by [built-in plugins](https://github.com/SPGoding/datapack-language-server/tree/master/plugins). Note 
+that these built-in plugins are using a lot of non-APIs which cannot be accessed by external plugins. We will 
+expose those part of functions slowly.
 
 We are planning to collaborate with [MulverineX](https://github.com/MulverineX) to bring [Trident Language](https://github.com/Energyxxer/Trident-Language)
-support to the language server by using the new plugin system. There _is_ a long way before that, however.
+support to the language server by using the new plugin system. There _is_ a really long way before that, however.
 
 ## JSON Support
 
-#342
+The language server can now provide language features for data pack JSON files, including advancements, dimensions, 
+dimension types, functions, loot tables, predicates, recipes, all kinds of tags, and all kinds of worldgen files.
+
+The legacy [Datapack Helper Plus (JSON)](https://marketplace.visualstudio.com/items?itemName=SPGoding.datapack-json) 
+VS Code extension has been abandoned. Please uninstall it if you were using it.
+
+By using the language server's JSON support, you can enjoy completions **within** string values, which is a huge plus
+to your quality of life.
+
+![image](https://user-images.githubusercontent.com/15277496/90090798-8d577b00-dcea-11ea-9ab6-c7ae2669498a.png)
+
+You can now also use almost all of the features that you can use in `mcfunction` files, e.g. finding referenes, 
+semantic coloring, etc.
 
 ## Declaration Support
 
 > Wiki: https://github.com/SPGoding/datapack-language-server/wiki/Declare-Comment
 
-The old `#define` comment is renamed to `#declare`. But don't worry, `#define` is still an alias of it 😅. We also
-added `#register` as an alias of `#declare`.
+The old `#define` comment is renamed to `#declare`. But don't worry, `#define` is still an alias of it 😅.
 
 Resources declared by the `#declare` comment are now considered as **declarations** instead of **definitions**. You
 can use the new "Goto Declaration" feature to navigate to these comments.
@@ -96,8 +120,16 @@ Here's a table showing how to declare or define each type of resource:
 | Score Holder                 | `#declare score_holder <ID>`                          | N/A                                  |
 | Storage                      | `#declare storage <ID>`                               | N/A                                  |
 | Tag                          | `#declare tag <ID>`                                   | N/A                                  |
-| Team                         | `#declare team <ID>`                                  | `team add <ID>`                                  |
+| Team                         | `#declare team <ID>`                                  | `team add <ID>`                      |
 | Template Pool                | `#declare worldgen/template_pool <ID>`                | A template pool file.                |
+
+## IMP-Doc Support
+
+
+
+## Access Modifiers Support
+
+
 
 ## Config
 
@@ -113,6 +145,12 @@ Here's a table showing how to declare or define each type of resource:
 
 > Wiki: https://github.com/SPGoding/datapack-language-server/wiki/Code-Actions
 
+- Added a new quick fix (`id-create-file`) to create non-existent resources in the current data pack.
+
+| Key              | Name                             | Ex. Before                 | Ex. After            |
+| ---------------- | -------------------------------- | -------------------------- | -------------------- |
+| `id-create-file` | Create %0% in the same data pack | A file that doesn't exist. | The file is created. |
+
 ## Diagnostics
 
 - The language server now provides warnings when there are too many blocks affected by the `/clone` or `/fill` command.
@@ -121,6 +159,21 @@ Here's a table showing how to declare or define each type of resource:
 
 ![](https://l10n.spgoding.com/widgets/datapack-helper-plus/-/language-server/multi-auto.svg)
 
+- Add Chinese (Traditional).
+- Translations for German, Japanese, and Chinese (Simplified) are updated to 100%.
+- Translations for Italian are updated to 90%.
+
+# ⚡ Performance
+
+- The initialization process of the language server is now 100% asynchrouns and no longer blocks the requests from 
+the client, which means you can use all the features right after you launch the server. No more "Loading..." prompts!
+- The initialization time in general has been reduced by approximately 81%\*.
+- The command syntax tree navigation mechanism has been improved from a time complexity of O(n) to O(1), which reduces
+  the cost by approximately 39%\*.
+  - This change only applies to Java Edition 1.16 as syntax trees for older versions aren't maintained.
+
+\* The data isn't accurate as I only tested it once.
+
 # 🐛 Bugfixes
 
 Notable fixes:
@@ -128,19 +181,20 @@ Notable fixes:
 - [#434](https://github.com/SPGoding/datapack-language-server/issues/434) - No completions for commands in text components
 - [#435](https://github.com/SPGoding/datapack-language-server/issues/435) - Wrong completion range for special characters
 - [#606](https://github.com/SPGoding/datapack-language-server/issues/606) - Missing `minecraft:empty` loot table
+- Not supporting Sublime Text 3 because of how it handles URIs.
 
-See all known 12 bugs that are fixed in 2.1.0: [query](https://github.com/SPGoding/datapack-language-server/issues?q=is%3Aissue+milestone%3A%22Release+2.1.0%22+label%3A%22%F0%9F%90%9B+bug%22+).
-
-# ⚡ Performance
-
-- The initialization process of the language server is now 100% asynchrouns and no longer blocks the requests from 
-the client, which means you can use all the features right after you launch the server. No more "Loading..." prompts!
-- The command syntax tree navigation mechanism has been improved from a time complexity of O(n) to O(1).
-  - This change only applies to Java Edition 1.16 as syntax trees for older versions aren't maintained.
+See all known 17 bugs that are fixed in 3.0.0: [query](https://github.com/SPGoding/datapack-language-server/issues?q=is%3Aissue+milestone%3A%22Release+3.0.0%22+label%3A%22%F0%9F%90%9B+bug%22+).
 
 # ♻ Refactor
 
-There is a large refactor in this version for the API structure. Please report all the bugs you find at [GitHub Issues](https://github.com/SPGoding/datapack-language-server/issues/new).
+- Changed completion logic from using `insertText` to using `textEdit`.
+- Moved all `./utils/handlers` to `./services`.
+- Wrapped a lot of messy logic into the `DatapackLanguageService` class. 
+- Changed the implementation of function parser to be based on `plugins.SyntaxComponent`.
+- Changed `LineNode` to `CommandComponent` which implements the `plugins.SyntaxComponent` interface.
+- Migrated the command parser logic to the `McfunctionPlugin`.
+- Changed to use string URIs internally.
+- Moved the language detection logic out of the server.
 
 # 🕙 Future Plans
 
@@ -163,5 +217,5 @@ This project follows the [all-contributors](https://github.com/all-contributors/
 ## Looking to contribute?
 
 Thanks a lot! You can consider [contributing](https://github.com/SPGoding/datapack-language-server/blob/master/CONTRIBUTING.md)
-by [donating](https://patreon.com/SPGoding), [reporting bugs/sharing ideas](https://github.com/SPGoding/datapack-language-server/issues/new),
+by [sponsoring](https://github.com/sponsors/SPGoding), [reporting bugs/sharing ideas](https://github.com/SPGoding/datapack-language-server/issues/new),
 or [helping localization](https://l10n.spgoding.com)!

@@ -90,7 +90,7 @@ The language server protocol consists of a number of capabilities. Here's a list
 
 # Client Requirements
 
-The language server expects the client to only send messages for documents of language id `mcfunction`, certain JSON files, and `pack.mcmeta`:
+The language server expects the client to only send messages for documents of language ID `mcfunction`, certain JSON files, and `pack.mcmeta`:
 
 ```json
 {
@@ -98,6 +98,17 @@ The language server expects the client to only send messages for documents of la
         { "language": "mcfunction" },
         { "scheme": "file", "pattern": "**/pack.mcmeta" },
         { "scheme": "file", "pattern": "**/data/*/*/**/*.json" }
+    ]
+}
+```
+
+However, if your client doesn't support the `pattern` selector, you _may_ send all requests of language ID `json` to the language server. Hopefully the server can handle them correctly for you.
+
+```json
+{
+    "documentSelector": [
+        { "language": "mcfunction" },
+        { "language": "json" }
     ]
 }
 ```

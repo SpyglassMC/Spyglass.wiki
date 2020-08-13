@@ -1,5 +1,13 @@
 You can build the [VS Code extension](https://marketplace.visualstudio.com/items?itemName=SPGoding.datapack-language-server)
-yourself to experience the latest features ~~and bugs~~ without [donating](https://patreon.com/SPGoding).
+yourself to experience the latest features ~~and bugs~~ without [sponsoring](https://github.com/sponsors/SPGoding).
+
+- [Install Node.js](#install-nodejs)
+- [Clone the Repositories](#clone-the-repositories)
+- [Install Node Modules](#install-node-modules)
+- [Test the Extension without Packaging](#test-the-extension-without-packaging)
+- [Start the Extension with Packaging](#start-the-extension-with-packaging)
+   - [Install vsce](#install-vsce)
+   - [Packaging](#packaging)
 
 # Install Node.js
 
