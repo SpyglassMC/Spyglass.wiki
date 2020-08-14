@@ -16,7 +16,7 @@ These modifiers will _not_ affect any of the in-game behavior. You can actually 
 - [`@internal`](#internal)
   - [Syntax](#syntax-2)
   - [Examples](#examples-2)
-- [`@public`](#public)
+- [`@public` and `@api`](#public-and-api)
   - [Syntax](#syntax-3)
   - [Examples](#examples-3)
 - [Default Visibility Config](#default-visibility-config)
@@ -119,13 +119,14 @@ namespace (`minecraft`).
 #   minecraft:**
 ```
 
-# `@public`
+# `@public` and `@api`
 
 No restrictions to the visibility of this resource.
 
 ## Syntax
 
 - `@public`
+- `@api`
 
 ## Examples
 

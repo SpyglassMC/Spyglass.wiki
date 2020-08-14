@@ -16,7 +16,7 @@ Show diagnostics for NBT lists that don't have the required amount of tags in it
 }
 ```
 
-## True
+## Enabled
 
 ```json
 {

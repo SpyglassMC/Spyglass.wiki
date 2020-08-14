@@ -27,7 +27,7 @@
     - [`@internal`](#internal)
       - [Syntax](#syntax-2)
       - [Examples](#examples-2)
-    - [`@public`](#public)
+    - [`@public` and `@api`](#public-and-api)
       - [Syntax](#syntax-3)
       - [Examples](#examples-3)
     - [Default Visibility Config](#default-visibility-config)
@@ -42,7 +42,7 @@
   - [NBT List Length Check](#nbt-list-length-check)
   - [Examples](#examples-5)
     - [Default](#default-1)
-    - [Disabled](#disabled-1)
+    - [Enabled](#enabled)
   - [Diagnostics](#diagnostics)
 - [🌐 Localizations](#-localizations)
 - [⚡ Performance](#-performance)
@@ -55,7 +55,7 @@
 # Datapack Language Server 3.0.0
 
 This is the largest update to the language server throughout the history. Tons of handy features have been added.
-You should really [sponsoring](https://github.com/sponsors/SPGoding) me to support this project. Well, perhaps.
+You should really [sponsor](https://github.com/sponsors/SPGoding) me to support this project. Well, perhaps.
 
 # 💥 Breaking Changes
 
@@ -374,13 +374,14 @@ namespace (`minecraft`).
 #   minecraft:**
 ```
 
-### `@public`
+### `@public` and `@api`
 
 No restrictions to the visibility of this resource.
 
 #### Syntax
 
 - `@public`
+- `@api`
 
 #### Examples
 
@@ -484,7 +485,7 @@ that don't have the required amount of tags in it.
 }
 ```
 
-### Disabled
+### Enabled
 
 ```json
 {
