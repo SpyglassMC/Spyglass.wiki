@@ -36,13 +36,13 @@
   - [Nested Data Pack Detection](#nested-data-pack-detection)
   - [Creating Non-existent Files Quickly](#creating-non-existent-files-quickly)
   - [NBT Array Length Check](#nbt-array-length-check)
-  - [Examples](#examples-4)
-    - [Default](#default)
-    - [Disabled](#disabled)
+    - [Examples](#examples-4)
+      - [Default](#default)
+      - [Disabled](#disabled)
   - [NBT List Length Check](#nbt-list-length-check)
-  - [Examples](#examples-5)
-    - [Default](#default-1)
-    - [Enabled](#enabled)
+    - [Examples](#examples-5)
+      - [Default](#default-1)
+      - [Enabled](#enabled)
   - [Diagnostics](#diagnostics)
 - [🌐 Localizations](#-localizations)
 - [⚡ Performance](#-performance)
@@ -288,7 +288,11 @@ Restrict the visibility of this resource to certain files that match the namespa
 
 ##### File Type
 
-You can see a full list of file types in [this page](Cache-Type#file-types).
+You can see a full list of file types in [this page](Cache-Type#file-types). Only the specified type of files that 
+match the namespaced ID pattern can access to the resource.
+
+Specifying `*` or not specifying file type at all results in allowing any types of files that match the pattern to
+access the resource.
 
 ##### Namespaced ID Pattern
 
@@ -450,9 +454,9 @@ Added a new quick fix (`id-create-file`) to create non-existent resources in the
 Added a new config called `datapack.lint.nbtArrayLengthCheck` to decide whether to show diagnostics for NBT arrays
 that don't have the required amount of tags in it.
 
-## Examples
+### Examples
 
-### Default
+#### Default
 
 ```json
 {
@@ -460,7 +464,7 @@ that don't have the required amount of tags in it.
 }
 ```
 
-### Disabled
+#### Disabled
 
 ```json
 {
@@ -475,9 +479,9 @@ that don't have the required amount of tags in it.
 Added a new config called `datapack.lint.nbtListLengthCheck` to decide whether to show diagnostics for NBT lists
 that don't have the required amount of tags in it.
 
-## Examples
+### Examples
 
-### Default
+#### Default
 
 ```json
 {
@@ -485,7 +489,7 @@ that don't have the required amount of tags in it.
 }
 ```
 
-### Enabled
+#### Enabled
 
 ```json
 {

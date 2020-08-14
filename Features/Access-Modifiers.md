@@ -33,7 +33,11 @@ Restrict the visibility of this resource to certain files that match the namespa
 
 ### File Type
 
-You can see a full list of file types in [this page](Cache-Type#file-types).
+You can see a full list of file types in [this page](Cache-Type#file-types). Only the specified type of files that 
+match the namespaced ID pattern can access to the resource.
+
+Specifying `*` or not specifying file type at all results in allowing any types of files that match the pattern to
+access the resource.
 
 ### Namespaced ID Pattern
 
