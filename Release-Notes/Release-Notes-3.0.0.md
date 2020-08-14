@@ -16,15 +16,31 @@
     - [Further Reading](#further-reading)
     - [References](#references)
   - [Access Modifiers Support](#access-modifiers-support)
-    - [Default Visibility](#default-visibility)
+    - [`@within`](#within)
+      - [Syntax](#syntax)
+        - [File Type](#file-type)
+        - [Namespaced ID Pattern](#namespaced-id-pattern)
+      - [Examples](#examples)
+    - [`@private`](#private)
+      - [Syntax](#syntax-1)
+      - [Examples](#examples-1)
+    - [`@internal`](#internal)
+      - [Syntax](#syntax-2)
+      - [Examples](#examples-2)
+    - [`@public`](#public)
+      - [Syntax](#syntax-3)
+      - [Examples](#examples-3)
+    - [Default Visibility Config](#default-visibility-config)
+      - [Available options](#available-options)
+    - [Strict Check Configs](#strict-check-configs)
   - [Nested Data Pack Detection](#nested-data-pack-detection)
   - [Creating Non-existent Files Quickly](#creating-non-existent-files-quickly)
   - [NBT Array Length Check](#nbt-array-length-check)
-  - [Examples](#examples)
+  - [Examples](#examples-4)
     - [Default](#default)
     - [Disabled](#disabled)
   - [NBT List Length Check](#nbt-list-length-check)
-  - [Examples](#examples-1)
+  - [Examples](#examples-5)
     - [Default](#default-1)
     - [Disabled](#disabled-1)
   - [Diagnostics](#diagnostics)
@@ -250,8 +266,8 @@ multiple definitions/declarations at the same time. e.g.
 
 ### Further Reading
 
-See [Access Modifiers](Access-Modifiers) to know how to use access modifier annotations to limit the visual scope
-of resources.
+See [Access Modifiers](Access-Modifiers) to learn about how to use access modifier annotations to limit the 
+visual scope of resources.
 
 ### References
 
@@ -259,13 +275,153 @@ of resources.
 
 ## Access Modifiers Support
 
+> Wiki: https://github.com/SPGoding/datapack-language-server/wiki/Access-Modifiers
 
+### `@within`
 
-### Default Visibility
+Restrict the visibility of this resource to certain files that match the namespaced ID pattern.
+
+#### Syntax
+- `within <id: namespaced ID pattern>`
+- `within * <id: namespaced ID pattern>`
+- `within <type: file type> <id: namespaced ID pattern>`
+
+##### File Type
+
+You can see a full list of file types in [this page](Cache-Type#file-types).
+
+##### Namespaced ID Pattern
+
+A namespaced ID pattern is really similar to a namespaced ID. The difference is that you can use certain wildcards in
+it:
+
+- `?`: Represents an arbitrary character that matches `[a-z0-9_\-\.]`.
+- `*`: Represents 1 or more characters that matches `[a-z0-9_\-\.]`.
+- `**`: Represents any amount (including 0) of any characters (including `:` and `/`).
+
+Some examples of the namespaced ID pattern:
+
+- `spgoding:foo`: Matches `spgoding:foo`.
+- `spgoding:ba?`: Matches `spgoding:bar` and `spgoding:baz`, but not `spgoding:foo`.
+- `spgoding:*/qux`: Matches `spgoding:foo/qux` and `spgoding:bar/qux`, but not `spgoding:abc` nor `spgoding:qux`.
+- `spgoding:**/foo`: Matches `spgoding:foo`, `spgoding:bar/foo`, and `spgoding:bar/qux/foo`.
+- `spgoding:**`: Matches any files that is under the `spgoding` namespace.
+- `**`: Matches everything.
+
+#### Examples
+
+```mcfunction
+#> spgoding:foo
+# This function can be accessed from any files under the `example` namespace.
+# @within example:**
+
+#> spgoding:foo
+# This function can be accessed from any files under the `example` namespace.
+# @within * example:**
+
+#> spgoding:foo
+# This function can only be accessed from functions under the `example` namespace.
+# @within function example:**
+
+#> spgoding:foo
+# This function can be accessed from both functions and function tags under the `example` namespace.
+# @within 
+#   function example:**
+#   tag/function example:**
+```
+
+### `@private`
+
+Restrict the visibility of this resource to the current file.
+
+#### Syntax
+
+- `@private`
+
+#### Examples
+
+```mcfunction
+#>
+# This objective can be accessed from the current file.
+# @private
+scoreboard objectives add foo dummy
+
+#>
+# The effect of @private can actually be implemented with @within:
+# @within <The ID of the current function file>
+```
+
+### `@internal`
+
+Restrict the visibility of this resource to the same namespace as the current file and the default
+namespace (`minecraft`).
+
+#### Syntax
+
+- `@internal`
+
+#### Examples
+
+```mcfunction
+#> spgoding:foo
+# This function can be accessed from any files under the `spgoding` namespace and the `minecraft` namespace.
+# @internal
+
+#> spgoding:foo
+# The effect of @internal can actually be implemented with @within:
+# @within
+#   spgoding:**
+#   minecraft:**
+```
+
+### `@public`
+
+No restrictions to the visibility of this resource.
+
+#### Syntax
+
+- `@public`
+
+#### Examples
+
+```mcfunction
+#> spgoding:foo
+# This function can be accessed from everywhere.
+# @public
+
+#> spgoding:foo
+# The effect of @public can actually be implemented with @within:
+# @within **
+```
+
+### Default Visibility Config
+
+> Wiki: https://github.com/SPGoding/datapack-language-server/wiki/Env-Options#defaultvisibility
+
+Specify the default visibility for resources. See also [Access Modifiers](Access-Modifiers).
+
+#### Available options
+
+- `"public"`: (Default) Public.
+- `"internal"`: Internal.
+- `"private"`: Private.
+- (Object) Simulates a `@within` modifier.
+    - `type`: The type of files that can access this resource. Can be one of the [file types](Cache-Type#file-types) 
+        or `"*"`.
+    - `pattern`: A namespaced ID pattern. See [Access Modifiers](Access-Modifiers) for more information.
+- (Array) Simulates a series of `@within` modifiers.
+    - (Object) Using the same format as the above object.
+
+### Strict Check Configs
+
+> Wiki: https://github.com/SPGoding/datapack-language-server/wiki/Lint-Rules
+
+You can enable several strict check configs to show diagnostics for undefined resources. 
+See [Lint Rules](Lint-Rules) for more information.
 
 ## Nested Data Pack Detection
 
-> Wiki: https://github.com/SPGoding/datapack-language-server/wiki/Env-Options
+> Wiki: https://github.com/SPGoding/datapack-language-server/wiki/Env-Options#detectiondepth
 
 Added a new config called `datapack.env.detectionDepth` which defaults to `1`. Instead of seeing all workspace roots
 as data packs, the language server now actually detects recursively to see if there is a `pack.mcmeta` file and a

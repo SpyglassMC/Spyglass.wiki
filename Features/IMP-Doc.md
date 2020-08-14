@@ -4,7 +4,7 @@ to write data packs.
 - [Basic](#basic)
 - [DHP's Implementation](#dhps-implementation)
     - [Annotations](#annotations)
-    - [For Commands](#for-commands)
+    - [IMP-Doc for Commands](#imp-doc-for-commands)
 - [Further Reading](#further-reading)
 - [References](#references)
 - [History](#history)
@@ -104,8 +104,8 @@ multiple definitions/declarations at the same time. e.g.
 
 # Further Reading
 
-See [Access Modifiers](Access-Modifiers) to know how to use access modifier annotations to limit the visual scope
-of resources.
+See [Access Modifiers](Access-Modifiers) to learn about how to use access modifier annotations to limit the 
+visual scope of resources.
 
 # References
 
@@ -113,7 +113,6 @@ of resources.
 
 # History
 
-| Version                                                                                | Description                    |
-| -------------------------------------------------------------------------------------- | ------------------------------ |
-| [1.13.0](https://github.com/SPGoding/datapack-language-server/releases/tag/v1.13.0)    | Implemented semantic coloring. |
-| [2.0.0](https://github.com/SPGoding/datapack-language-server/wiki/Release-Notes-2.0.0) | Added semantic coloring.       |
+| Version                                                                                | Description       |
+| -------------------------------------------------------------------------------------- | ----------------- |
+| [3.0.0](https://github.com/SPGoding/datapack-language-server/wiki/Release-Notes-3.0.0) | First introduced. |

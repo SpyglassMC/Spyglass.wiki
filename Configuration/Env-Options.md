@@ -8,18 +8,20 @@ which are put under the `datapack.env.*` config section.
         - [Available options](#available-options-1)
     - [`dataVersion`](#dataversion)
         - [Available options](#available-options-2)
-    - [`dependsOnVanilla`](#dependsonvanilla)
+    - [`defaultVisibility`](#defaultvisibility)
         - [Available options](#available-options-3)
-    - [`detectionDepth`](#detectiondepth)
+    - [`dependsOnVanilla`](#dependsonvanilla)
         - [Available options](#available-options-4)
+    - [`detectionDepth`](#detectiondepth)
+        - [Available options](#available-options-5)
     - [`exclude`](#exclude)
         - [Example](#example)
     - [`include`](#include)
         - [Example](#example-1)
     - [`language`](#language)
-        - [Available Options](#available-options-5)
-    - [`permissionLevel`](#permissionlevel)
         - [Available Options](#available-options-6)
+    - [`permissionLevel`](#permissionlevel)
+        - [Available Options](#available-options-7)
 - [History](#history)
 
 # List of Options
@@ -54,6 +56,22 @@ The completion data version for this project. This option affects completions fo
 - `"Latest release"`: Case-insensitive. Use the latest release.
 - Any other version identities in [the version manifest](https://launchermeta.mojang.com/mc/game/version_manifest.json) 
   that were released after [_Minecraft: Java Edition_ `19w40a`](https://minecraft.gamepedia.com/Java_Edition_19w40a).
+
+## `defaultVisibility`
+
+Specify the default visibility for resources. See also [Access Modifiers](Access-Modifiers).
+
+### Available options
+
+- `"public"`: (Default) Public.
+- `"internal"`: Internal.
+- `"private"`: Private.
+- (Object) Simulates a `@within` modifier.
+    - `type`: The type of files that can access this resource. Can be one of the [file types](Cache-Type#file-types) 
+        or `"*"`.
+    - `pattern`: A namespaced ID pattern. See [Access Modifiers](Access-Modifiers) for more information.
+- (Array) Simulates a series of `@within` modifiers.
+    - (Object) Using the same format as the above object.
 
 ## `dependsOnVanilla`
 
@@ -154,3 +172,4 @@ or equal to the `function-permission-level` defined in your `server.properties`.
 | [1.13.5](https://github.com/SPGoding/datapack-language-server/releases/tag/v1.13.5)    | Added `dataVersion`.                                                                                 |
 | [2.0.0](https://github.com/SPGoding/datapack-language-server/wiki/Release-Notes-2.0.0) | Added `dataSource`, `dependsOnVanilla`, `exclude`, and `include`. Renamed `version` to `cmdVersion`. |
 | [2.1.0](https://github.com/SPGoding/datapack-language-server/wiki/Release-Notes-2.1.0) | Added `language`. |
+| [3.0.0](https://github.com/SPGoding/datapack-language-server/wiki/Release-Notes-3.0.0) | Added `defaultVisibility` and `detectionDepth`. |

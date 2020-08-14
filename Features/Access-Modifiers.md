@@ -1,9 +1,3 @@
-# TBD
-# TBD
-# TBD
-# TBD
-# TBD
-
 Access modifiers can limit the use of certain resources in a set of specific files. They should be put as 
 annotations in [IMP-Doc](IMP-Doc) comments.
 
@@ -11,10 +5,22 @@ annotations in [IMP-Doc](IMP-Doc) comments.
 is large enough and you don't want your completion list to be filled with hundreds of items, you can use this feature.
 These modifiers will _not_ affect any of the in-game behavior. You can actually use "private" resources anywhere.
 
-- [](#)
 - [`@within`](#within)
-    - [Syntax](#syntax)
-    - [Examples](#examples)
+  - [Syntax](#syntax)
+    - [File Type](#file-type)
+    - [Namespaced ID Pattern](#namespaced-id-pattern)
+  - [Examples](#examples)
+- [`@private`](#private)
+  - [Syntax](#syntax-1)
+  - [Examples](#examples-1)
+- [`@internal`](#internal)
+  - [Syntax](#syntax-2)
+  - [Examples](#examples-2)
+- [`@public`](#public)
+  - [Syntax](#syntax-3)
+  - [Examples](#examples-3)
+- [Default Visibility Config](#default-visibility-config)
+- [Strict Check Configs](#strict-check-configs)
 
 # `@within`
 
@@ -22,64 +28,123 @@ Restrict the visibility of this resource to certain files that match the namespa
 
 ## Syntax
 - `within <id: namespaced ID pattern>`
-- `within advancement|function|tag/function|* <id: namespaced ID pattern>`
+- `within * <id: namespaced ID pattern>`
+- `within <type: file type> <id: namespaced ID pattern>`
 
+### File Type
 
+You can see a full list of file types in [this page](Cache-Type#file-types).
+
+### Namespaced ID Pattern
+
+A namespaced ID pattern is really similar to a namespaced ID. The difference is that you can use certain wildcards in
+it:
+
+- `?`: Represents an arbitrary character that matches `[a-z0-9_\-\.]`.
+- `*`: Represents 1 or more characters that matches `[a-z0-9_\-\.]`.
+- `**`: Represents any amount (including 0) of any characters (including `:` and `/`).
+
+Some examples of the namespaced ID pattern:
+
+- `spgoding:foo`: Matches `spgoding:foo`.
+- `spgoding:ba?`: Matches `spgoding:bar` and `spgoding:baz`, but not `spgoding:foo`.
+- `spgoding:*/qux`: Matches `spgoding:foo/qux` and `spgoding:bar/qux`, but not `spgoding:abc` nor `spgoding:qux`.
+- `spgoding:**/foo`: Matches `spgoding:foo`, `spgoding:bar/foo`, and `spgoding:bar/qux/foo`.
+- `spgoding:**`: Matches any files that is under the `spgoding` namespace.
+- `**`: Matches everything.
 
 ## Examples
 
--  means this stuff can only be accessed 
-  from the specified set of files.
-- `public` means this stuff can be accessed anywhere, which is the behavior of the game. The default modifier is
-  `public`, so _users who don't want this verbose feature won't be bothered by it_. Public stuff will be provided 
-  in the completions list in the whole workspace.
-- `internal` means this stuff can only be accessed in the same namespace. If a workspace only has one data pack, then `internal` will work as the same as `public` in this workspace.
-- `scope` is an alias of `within`.
-- `private` means this stuff can only be accessed in the same file. Though I don't think any functions could have this modifier (a function with `@private` and `@user`annotation?), it's useful for `#declare` and `alias` comments. See below for more information.
+```mcfunction
+#> spgoding:foo
+# This function can be accessed from any files under the `example` namespace.
+# @within example:**
+
+#> spgoding:foo
+# This function can be accessed from any files under the `example` namespace.
+# @within * example:**
+
+#> spgoding:foo
+# This function can only be accessed from functions under the `example` namespace.
+# @within function example:**
+
+#> spgoding:foo
+# This function can be accessed from both functions and function tags under the `example` namespace.
+# @within 
+#   function example:**
+#   tag/function example:**
+```
+
+# `@private`
+
+Restrict the visibility of this resource to the current file.
+
+## Syntax
+
+- `@private`
+
+## Examples
+
+```mcfunction
+#>
+# This objective can be accessed from the current file.
+# @private
+scoreboard objectives add foo dummy
+
+#>
+# The effect of @private can actually be implemented with @within:
+# @within <The ID of the current function file>
+```
 
 # `@internal`
 
-Current namespace and default namespace.
+Restrict the visibility of this resource to the same namespace as the current file and the default
+namespace (`minecraft`).
+
+## Syntax
+
+- `@internal`
+
+## Examples
 
 ```mcfunction
 #> spgoding:foo
-# These function doc comments will be showed in the 
-# hover information of a function.
-# @user
+# This function can be accessed from any files under the `spgoding` namespace and the `minecraft` namespace.
 # @internal
-# @input score foo1 params
-#        A parameter. The `foo1` will automatically be treated as a private entity declaration.
 
-say hello world
-
-#> 
-# A temp tag. This tag won't be provided in the
-# completion list of other functions. And if you
-# enable the `strictCheck` settings in the config
-# file, DHP will report warnings for the use of `temp`
-# tag outside of the current function.
-#private declare tag temp
-
-#> 
-# System related objective. This objective will be
-# treated as public by DHP, and will show in the
-# completion list everywhere in the workspace because it
-# has no access modifiers.
-scoreboard objective add system dummy
-
-#> 
-# An arbitrary entity name.
-# @within function
-#    minecraft:*
-#    spgoding:foo
-#    spgoding:foo/*
-#declare entity haha
+#> spgoding:foo
+# The effect of @internal can actually be implemented with @within:
+# @within
+#   spgoding:**
+#   minecraft:**
 ```
 
-For functions, you can write modifiers in their document comments (#1). Because Minecraft treats all functions as public, in order to make everything consistent with the game, the override of functions in different data packs takes procedure over access modifiers in DHP. That says, re-defining a function in a small scope but in a low-priority datapack will certainly _not_ work.
+# `@public`
 
-For `#alias` and `#declare` comments, you can put some simple access modifiers in front of the literal directly, e.g. `#private declare advancement spgoding:foo`. However, for `within` modifier, you need to write them in the doc comment for the comment.
+No restrictions to the visibility of this resource.
 
-When there are multiple access modifiers for the same resource, the final result is the union of the scopes of all the modifiers.
+## Syntax
 
-BTW, entity names / score holders in `@input` and `@output` function annotation will be automatically treated as private declarations.
+- `@public`
+
+## Examples
+
+```mcfunction
+#> spgoding:foo
+# This function can be accessed from everywhere.
+# @public
+
+#> spgoding:foo
+# The effect of @public can actually be implemented with @within:
+# @within **
+```
+
+# Default Visibility Config
+
+You can change the default visibility for resources in the config. See [`datapack.env.defaultVisibility`](Env-Options#defaultvisibility)
+for more information.
+
+# Strict Check Configs
+
+You can enable several strict check configs to show diagnostics for undefined resources. 
+See [Lint Rules](Lint-Rules) for more information.
