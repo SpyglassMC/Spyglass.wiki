@@ -399,7 +399,7 @@ No restrictions to the visibility of this resource.
 
 > Wiki: https://github.com/SPGoding/datapack-language-server/wiki/Env-Options#defaultvisibility
 
-Specify the default visibility for resources. See also [Access Modifiers](Access-Modifiers).
+Specify the default access modifier for resources. See also [Access Modifiers](Access-Modifiers).
 
 #### Available options
 
