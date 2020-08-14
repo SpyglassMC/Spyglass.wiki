@@ -66,10 +66,12 @@ Alternatively, you can set the whole rule to `null` to disable it.
 - ⚠️ [`nameOfObjectives`](nameOfObjectives)
 - ⚠️ [`nameOfTags`](nameOfTags)
 - ⚠️ [`nameOfTeams`](nameOfTeams)
+- ⚠️ [`nbtArrayLengthCheck`](nbtArrayLengthCheck)
 - ⚠️ [`nbtBoolean`](nbtBoolean) 🛠️
 - ⚠️ [`nbtCompoundKeyQuote`](nbtCompoundKeyQuote) 🛠️
 - ⚠️ [`nbtCompoundKeyQuoteType`](nbtCompoundKeyQuoteType) 🛠️
 - ⚠️ [`nbtCompoundSortKeys`](nbtCompoundSortKeys) 🛠️
+- ⚠️ [`nbtListLengthCheck`](nbtListLengthCheck)
 - ⚠️ [`nbtPathQuote`](nbtPathQuote) 🛠️
 - ⚠️ [`nbtPathQuoteType`](nbtPathQuoteType) 🛠️
 - ⚠️ [`nbtStringQuote`](nbtStringQuote) 🛠️

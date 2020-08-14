@@ -9,9 +9,9 @@ work exactly the same.
 
 The game will treat declaration comments as normal comments and simply ignore them.
 
-Syntax: `#declare <type: string> <value: string>`
+Syntax: `#declare|#define <type: string> <value: string>`
 
-![declare-comments](https://raw.githubusercontent.com/SPGoding/vscode-datapack-helper-plus/master/img/definition-comments.png)
+![declaration-comments](https://raw.githubusercontent.com/SPGoding/vscode-datapack-helper-plus/master/img/declaration-comments.png)
 
 Here's a table showing how to declare or define each type of resource:
 
@@ -49,4 +49,4 @@ Here's a table showing how to declare or define each type of resource:
 | Version                                                                                | Description                                                                                                        |
 | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | [1.1.0](https://github.com/SPGoding/datapack-language-server/releases/tag/v1.1.0)      | Added `#define` comment.                                                                                           |
-| [2.0.0](https://github.com/SPGoding/datapack-language-server/wiki/Release-Notes-2.0.0) | Renamed `#define` to `#declare`. Added `#define` as an alias of `#declare`. All kind of resources can be declared. |
+| [3.0.0](https://github.com/SPGoding/datapack-language-server/wiki/Release-Notes-3.0.0) | Renamed `#define` to `#declare`. <br>Added `#define` as an alias of `#declare`. <br>All kind of resources can be declared. |

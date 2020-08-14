@@ -1,23 +1,37 @@
 - [Datapack Language Server 3.0.0](#datapack-language-server-300)
 - [💥 Breaking Changes](#-breaking-changes)
+  - [Programming](#programming)
 - [✨ Features](#-features)
   - [Renaming](#renaming)
-  - [Programming](#programming)
+  - [Programming](#programming-1)
     - [Initialization Options](#initialization-options)
     - [Plugin System](#plugin-system)
   - [JSON Support](#json-support)
   - [Declaration Support](#declaration-support)
   - [IMP-Doc Support](#imp-doc-support)
+    - [Basic](#basic)
+    - [DHP's Implementation](#dhps-implementation)
+      - [Annotations](#annotations)
+      - [IMP-Doc for Commands](#imp-doc-for-commands)
+    - [Further Reading](#further-reading)
+    - [References](#references)
   - [Access Modifiers Support](#access-modifiers-support)
-  - [Config](#config)
-    - [NBT Collection Length Check](#nbt-collection-length-check)
-    - [Nested Data Pack Detection](#nested-data-pack-detection)
-  - [Code Actions](#code-actions)
+    - [Default Visibility](#default-visibility)
+  - [Nested Data Pack Detection](#nested-data-pack-detection)
+  - [Creating Non-existent Files Quickly](#creating-non-existent-files-quickly)
+  - [NBT Array Length Check](#nbt-array-length-check)
+  - [Examples](#examples)
+    - [Default](#default)
+    - [Disabled](#disabled)
+  - [NBT List Length Check](#nbt-list-length-check)
+  - [Examples](#examples-1)
+    - [Default](#default-1)
+    - [Disabled](#disabled-1)
   - [Diagnostics](#diagnostics)
 - [🌐 Localizations](#-localizations)
 - [⚡ Performance](#-performance)
 - [🐛 Bugfixes](#-bugfixes)
-- [♻ Refactor](#-refactor)
+- [♻ Refactors](#-refactors)
 - [🕙 Future Plans](#-future-plans)
 - [💛 Thank You](#-thank-you)
   - [Looking to contribute?](#looking-to-contribute)
@@ -29,6 +43,8 @@ You should really [sponsoring](https://github.com/sponsors/SPGoding) me to suppo
 
 # 💥 Breaking Changes
 
+## Programming
+
 The underlying API structure has been completely re-designed. Now the `DatapackLanguageService` class is considered
 as the public API of this package, _any_ other exported classes/variables/functions are _not_ considered as stable
 API and are subject to change in _any_ versions.
@@ -37,7 +53,7 @@ API and are subject to change in _any_ versions.
 
 ## Renaming
 
-The brand name of the extension family has been changed from "Datapack Helper Plus" to "Data**-**pack Helper Plus".
+The brand name of the extension family has been changed from "Datapack Helper Plus" to "Data-pack Helper Plus".
 I also changed all references of "datapack" in error messages to "data pack".
 
 ## Programming
@@ -80,8 +96,11 @@ to your quality of life.
 
 ![image](https://user-images.githubusercontent.com/15277496/90090798-8d577b00-dcea-11ea-9ab6-c7ae2669498a.png)
 
-You can now also use almost all of the features that you can use in `mcfunction` files, e.g. finding referenes, 
+You can now also use almost all of the features that you can use in `mcfunction` files in JSONs, e.g. finding referenes, 
 semantic coloring, etc.
+
+The JSON support is a quite complicated feature, and there might be a lot of issues. Please report _any_ of them
+in [GitHub Issues](https://github.com/SPGoding/datapack-language-server/issues); they will get fixed!
 
 ## Declaration Support
 
@@ -91,6 +110,12 @@ The old `#define` comment is renamed to `#declare`. But don't worry, `#define` i
 
 Resources declared by the `#declare` comment are now considered as **declarations** instead of **definitions**. You
 can use the new "Goto Declaration" feature to navigate to these comments.
+
+The game will treat declaration comments as normal comments and simply ignore them.
+
+Syntax: `#declare|#define <type: string> <value: string>`
+
+![declaration-comments](https://raw.githubusercontent.com/SPGoding/vscode-datapack-helper-plus/master/img/declaration-comments.png)
 
 Here's a table showing how to declare or define each type of resource:
 
@@ -125,31 +150,191 @@ Here's a table showing how to declare or define each type of resource:
 
 ## IMP-Doc Support
 
+> Wiki: https://github.com/SPGoding/datapack-language-server/wiki/IMP-Doc
 
+IMP-Doc is a special type of comment that can increase the readability of your mcfunctions and make it easier for you
+to write data packs.
+
+### Basic
+
+The IMP-Doc support provided by DHP is based on the [Interoperable Module Protocol Documentation Format](https://github.com/Arcensoth/imp-spec/blob/master/docs/imp_doc.md)
+proposed by [Arcensoth](https://github.com/Arcensoth), please take a look at the specification first. We will then
+cover the things that you should know when using IMP-Doc in DHP.
+
+### DHP's Implementation
+
+#### Annotations
+
+Most of the annotations in IMP-Doc haven't gotten a special meaning in DHP yet. We will provide support for them 
+gradually.
+
+Exceptions are `@api`, `@public`, and `@within`. They are used to change the visibility of resources in DHP; see
+[Access Modifiers](Access-Modifiers) for more information.
+
+Certain annotations proposed by IMP-Doc require some parameters, e.g. the
+`@input score <name> <objective> [description]` annotation that can lists all the score inputs of the function.
+In DHP's implementation, you can break at any spaces that separate different parameters of an annotation and 
+turn into a new line with indentation (>= 2 spaces). For example, all the following comments are legal and 
+have the same meaning in DHP:
+
+```mcfunction
+#> example:foo
+# @input score $bar mypack.baz Description for the first score.
+# @input score $bar mypack.qux Description for the second score.
+
+#> example:foo
+# @input
+#   score $bar mypack.baz Description for the first score.
+#   score $bar mypack.qux Description for the second score.
+
+#> example:foo
+# @input
+#   score $bar mypack.baz
+#       Description for the first score.
+#   score $bar mypack.qux
+#       Description for the second score.
+
+#> example:foo
+# @input score $bar
+#   mypack.baz
+#       Description for the first score.
+#   mypack.qux
+#       Description for the second score.
+
+#> example:foo
+# @input
+#   score
+#       $bar
+#           mypack.baz
+#               Description for the first score.
+#           mypack.qux
+#               Description for the second score.
+```
+
+#### IMP-Doc for Commands
+
+Apart from writing IMP-Doc in the first line of a mcfunction to describe the whole file, you can also write
+IMP-Doc in front of certain commands to describe the resources defined/declared by them. The key difference
+is that you do not write the function ID after the `#>` characters in the first line of the comment. Here are
+some examples:
+
+```mcfunction
+#>
+# A bossbar that is for xxx.
+# - Max: 100.
+# - Value: should be the amount of xxx.
+# @internal
+bossbar add spgoding:foo ""
+
+#> This tag is used by xxx.
+#declare tag qux
+```
+
+For a complete list of commands/comments that can define/declare resources, see [Declare Comment](Declare-Comment).
+
+You can add an indentation (>= 2 spaces) before the commands after the IMP-Doc to make a single doc comment affect
+multiple definitions/declarations at the same time. e.g.
+
+```mcfunction
+#> A set of teams with colors.
+    team add example.red
+    team add example.blue
+
+#> 
+# Score holders for xxx calculation.
+# @within spgoding:calc/**
+    #declare score_holder a
+    #declare score_holder b
+    #declare score_holder c
+```
+
+### Further Reading
+
+See [Access Modifiers](Access-Modifiers) to know how to use access modifier annotations to limit the visual scope
+of resources.
+
+### References
+
+- [IMP Documentation Format (IMP-Doc)](https://github.com/Arcensoth/imp-spec/blob/master/docs/imp_doc.md)
 
 ## Access Modifiers Support
 
 
 
-## Config
+### Default Visibility
 
-### NBT Collection Length Check
+## Nested Data Pack Detection
 
-#410
+> Wiki: https://github.com/SPGoding/datapack-language-server/wiki/Env-Options
 
-### Nested Data Pack Detection
+Added a new config called `datapack.env.detectionDepth` which defaults to `1`. Instead of seeing all workspace roots
+as data packs, the language server now actually detects recursively to see if there is a `pack.mcmeta` file and a
+`data` folder. By changing the value of this config, you can alter the data pack detection depth of the language 
+server. Note that higher values require more time to check and might reduce the performance.
 
-#445
+By setting a value greater than or equal to `1`, you can open the `.minecraft/saves/<save name>/datapacks` folder
+directly in your editor and enjoy editing all data packs within it instead of having all data packs added to the
+workspace manually.
 
-## Code Actions
+## Creating Non-existent Files Quickly
 
 > Wiki: https://github.com/SPGoding/datapack-language-server/wiki/Code-Actions
 
-- Added a new quick fix (`id-create-file`) to create non-existent resources in the current data pack.
+Added a new quick fix (`id-create-file`) to create non-existent resources in the current data pack.
 
 | Key              | Name                             | Ex. Before                 | Ex. After            |
 | ---------------- | -------------------------------- | -------------------------- | -------------------- |
 | `id-create-file` | Create %0% in the same data pack | A file that doesn't exist. | The file is created. |
+
+## NBT Array Length Check
+
+> Wiki: https://github.com/SPGoding/datapack-language-server/wiki/nbtArrayLengthCheck
+
+Added a new config called `datapack.lint.nbtArrayLengthCheck` to decide whether to show diagnostics for NBT arrays
+that don't have the required amount of tags in it.
+
+## Examples
+
+### Default
+
+```json
+{
+    "nbtArrayLengthCheck": ["warning", true]
+}
+```
+
+### Disabled
+
+```json
+{
+    "nbtArrayLengthCheck": null
+}
+```
+
+## NBT List Length Check
+
+> Wiki: https://github.com/SPGoding/datapack-language-server/wiki/nbtListLengthCheck
+
+Added a new config called `datapack.lint.nbtListLengthCheck` to decide whether to show diagnostics for NBT lists
+that don't have the required amount of tags in it.
+
+## Examples
+
+### Default
+
+```json
+{
+    "nbtListLengthCheck": null
+}
+```
+
+### Disabled
+
+```json
+{
+    "nbtListLengthCheck": ["warning", true]
+}
+```
 
 ## Diagnostics
 
@@ -183,16 +368,16 @@ Notable fixes:
 - [#606](https://github.com/SPGoding/datapack-language-server/issues/606) - Missing `minecraft:empty` loot table
 - Not supporting Sublime Text 3 because of how it handles URIs.
 
-See all known 17 bugs that are fixed in 3.0.0: [query](https://github.com/SPGoding/datapack-language-server/issues?q=is%3Aissue+milestone%3A%22Release+3.0.0%22+label%3A%22%F0%9F%90%9B+bug%22+).
+See all known 21 bugs that are fixed in 3.0.0: [query](https://github.com/SPGoding/datapack-language-server/issues?q=is%3Aissue+milestone%3A%22Release+3.0.0%22+label%3A%22%F0%9F%90%9B+bug%22+).
 
-# ♻ Refactor
+# ♻ Refactors
 
 - Changed completion logic from using `insertText` to using `textEdit`.
 - Moved all `./utils/handlers` to `./services`.
 - Wrapped a lot of messy logic into the `DatapackLanguageService` class. 
 - Changed the implementation of function parser to be based on `plugins.SyntaxComponent`.
 - Changed `LineNode` to `CommandComponent` which implements the `plugins.SyntaxComponent` interface.
-- Migrated the command parser logic to the `McfunctionPlugin`.
+- Migrated the function command parser logic to the `McfunctionPlugin`.
 - Changed to use string URIs internally.
 - Moved the language detection logic out of the server.
 
@@ -207,6 +392,31 @@ A big _thank you_ goes to these wonderful people! (sorted by the Unicode of name
 <!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
 <!-- prettier-ignore-start -->
 <!-- markdownlint-disable -->
+<table>
+  <tr>
+    <td align="center"><a href="https://github.com/Arcensoth"><img src="https://avatars2.githubusercontent.com/u/1885643?s=460&u=6c40bfd2701329a442810831d3a2cf954c8cf5de&v=4" width="64px;" alt=""/><br /><sub><b>Arcensoth</b></sub></a></td><td align="left"><a href="https://github.com/Arcensoth/mcdata" target="_blank" title="Dependency">⬆️ Maintains mcdata repository</a></td>
+    <td align="center"><a href="https://github.com/ChenCMD"><img src="https://avatars2.githubusercontent.com/u/46134240?s=460&u=ca934b86e5189ea9c598a51358571e777e21aa2f&v=4" width="64px;" alt=""/><br /><sub><b>ChenCMD</b></sub></a></td><td align="left"><a href="https://github.com/SPGoding/datapack-language-server/commits?author=ChenCMD" target="_blank" title="Localization">🌐 Japanese (ja)</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/410" target="_blank" title="Ideas, Planning, and Feedback">✨ #410</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/582" target="_blank" title="Ideas, Planning, and Feedback">✨ #582</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/534" target="_blank" title="Bug reports">🐛 #534</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/589" target="_blank" title="Bug reports">🐛 #589</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/590" target="_blank" title="Bug reports">🐛 #590</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/591" target="_blank" title="Bug reports">🐛 #591</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/603" target="_blank" title="Bug reports">🐛 #603</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/604" target="_blank" title="Bug reports">🐛 #604</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/630" target="_blank" title="Bug reports">🐛 #630</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/631" target="_blank" title="Bug reports">🐛 #631</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/606" target="_blank" title="Bug reports">🐛 #606</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/638" target="_blank" title="Bug reports">🐛 #638</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/642" target="_blank" title="Bug reports">🐛 #642</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/643" target="_blank" title="Bug reports">🐛 #643</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/644" target="_blank" title="Bug reports">🐛 #644</a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://github.com/Ghoulboy78"><img src="https://avatars1.githubusercontent.com/u/53367549?s=460&v=4" width="64px;" alt=""/><br /><sub><b>Ghoulboy</b></sub></a></td><td align="left"><a href="https://github.com/SPGoding/datapack-language-server/commits?author=Ghoulboy78" target="_blank" title="Localization">🌐 Italian (it)</a></td>
+    <td align="center"><a href="https://afdian.net/@k_bai"><img src="https://pic1.afdiancdn.com/user/f34c5d62954411e8948a52540025c377/avatar/a08952a177bcf9aa806e710c0d695dc3_w719_h720_s657.jpg?imageView2/1/w/240/h/240" width="64px;" alt=""/><br /><sub><b>K_bai</b></sub></a></td><td align="left"><a href="https://github.com/sponsors/SPGoding" target="_blank" title="Financial support">☕ Coffee</a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://github.com/misode"><img src="https://avatars1.githubusercontent.com/u/17352009?s=460&u=2813225036a78ea0c585fa5f9150d448c3a8ff8e&v=4" width="64px;" alt=""/><br /><sub><b>Misode</b></sub></a></td><td align="left"><a href="https://github.com/misode/minecraft-schemas" target="_blank" title="Dependency">⬆️ Maintains minecraft-schemas repository</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/445" target="_blank" title="Ideas, Planning, and Feedback">✨ #445</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/592" target="_blank" title="Bug reports">🐛 #592</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/593" target="_blank" title="Bug reports">🐛 #593</a></td>
+    <td align="center"><a href="https://github.com/NeunEinser"><img src="https://avatars3.githubusercontent.com/u/12124394?s=460&v=4" width="64px;" alt=""/><br /><sub><b>NeunEinser</b></sub></a></td><td align="left"><a href="https://github.com/SPGoding/datapack-language-server/commits?author=NeunEinser" target="_blank" title="Localization">🌐 German (de)</a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://github.com/Yurihaia"><img src="https://avatars3.githubusercontent.com/u/17830663?s=400&u=4959d74e027642f5a207dcd5e112005c5932b844&v=4" width="64px;" alt=""/><br /><sub><b>Yurihaia</b></sub></a></td><td align="left"><a href="https://github.com/Yurihaia/mc-nbtdoc" target="_blank" title="Dependency">⬆️ Maintains mc-nbtdoc repository</a></td>
+    <td align="center"><a href="https://www.mcbbs.net/home.php?mod=space&uid=10240"><img src="https://www.mcbbs.net/uc_server/avatar.php?uid=10240&size=middle" width="64px;" alt=""/><br /><sub><b>kakagRou</b></sub></a></td><td align="left"><a href="https://github.com/sponsors/SPGoding" target="_blank" title="Financial support">☕ Coffee</a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://github.com/lakejason0"><img src="https://avatars1.githubusercontent.com/u/36039861?s=460&v=4" width="64px;" alt=""/><br /><sub><b>lakejason0</b></sub></a></td><td align="left"><a href="https://github.com/SPGoding/datapack-language-server/commits?author=lakejason0" target="_blank" title="Localization">🌐 Chinese (Traditional) (zh-tw)</a></td>
+    <td align="center"><a href="https://github.com/mathaym25"><img src="https://avatars2.githubusercontent.com/u/35702771?s=460&u=393d01acff13df6e83beb953bd6f916f514f5141&v=4" width="64px;" alt=""/><br /><sub><b>mathaym25</b></sub></a></td><td align="left"><a href="https://github.com/SPGoding/datapack-language-server/issues/434" target="_blank" title="Bug reports">🐛 #434</a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://github.com/pca006132"><img src="https://avatars3.githubusercontent.com/u/12198657?s=460&v=4" width="64px;" alt=""/><br /><sub><b>pca006132</b></sub></a></td><td align="left"><a href="https://github.com/SPGoding/datapack-language-server/issues/605" target="_blank" title="Ideas, Planning, and Feedback">✨ #605</a></td>
+  </tr>
+</table>
 
 <!-- markdownlint-enable -->
 <!-- prettier-ignore-end -->

@@ -37,6 +37,10 @@ Restrict the visibility of this resource to certain files that match the namespa
 - `scope` is an alias of `within`.
 - `private` means this stuff can only be accessed in the same file. Though I don't think any functions could have this modifier (a function with `@private` and `@user`annotation?), it's useful for `#declare` and `alias` comments. See below for more information.
 
+# `@internal`
+
+Current namespace and default namespace.
+
 ```mcfunction
 #> spgoding:foo
 # These function doc comments will be showed in the 

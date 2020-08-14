@@ -138,7 +138,7 @@ The client _may_ provide support for the following custom messages that are sent
 
 ## Initialization options
 
-- `globalStoragePath`: (Optional) A string. Should be a path to a folder where the language server can store _global_ cache files, like the block definitions, registries, and nbtdocs for _Minecraft_. The folder doesn't need to exist, but the client _must_ ensure that the server has the permission to create, read, and write to that folder. If not specified, the language server will use the platform-specific [appdata path]([appdata-path](https://www.npmjs.com/package/appdata-path)) for the `spgoding.datapack-language-server` APP.
+- `globalStoragePath`: (Optional) A string. Should be a path to a folder where the language server can store _global_ cache files, like the block definitions, registries, and nbtdocs for _Minecraft_. The folder doesn't need to exist, but the client _must_ ensure that the server has the permission to create, read, and write to that folder. If not specified, the language server will use the platform-specific [appdata-path](https://www.npmjs.com/package/appdata-path) for the `spgoding.datapack-language-server` APP name.
 - `storagePath`: (Optional) A string. Should be a path to a folder where the language server can store _workspace-specific_ cache file. The folder doesn't need to exist, but the client must ensure that the server has the permission to create, read, and write to that folder. If not specified, the cache file won't be saved and the language server need to generate it every time it starts.
 - `localeCode`: (Optional) A string, defaults to `en`. Should be a locale code that the server could use when the `datapack.env.language` setting is set to `Default`. A list of acceptable locale codes can be fond [here](Locale-Codes).
 - `customCapabilities`: (Optional) An object which indicates the server what custom messages does the client support.
@@ -147,7 +147,7 @@ The client _may_ provide support for the following custom messages that are sent
 
 ## Settings
 
-If the client indicates that it supports the `workspace/configuration` request, the response for it _must_ be a superset of the `Config` interface in [`src/types/Config.ts`](https://github.com/SPGoding/datapack-language-server/blob/master/src/types/Config.ts).
+If the client indicates that it supports the `workspace/configuration` request, the response for it _must_ follow the `Config` interface in [`src/types/Config.ts`](https://github.com/SPGoding/datapack-language-server/blob/master/src/types/Config.ts).
 
 # References
 

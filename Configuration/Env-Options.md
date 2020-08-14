@@ -10,14 +10,16 @@ which are put under the `datapack.env.*` config section.
         - [Available options](#available-options-2)
     - [`dependsOnVanilla`](#dependsonvanilla)
         - [Available options](#available-options-3)
+    - [`detectionDepth`](#detectiondepth)
+        - [Available options](#available-options-4)
     - [`exclude`](#exclude)
         - [Example](#example)
     - [`include`](#include)
         - [Example](#example-1)
     - [`language`](#language)
-        - [Available Options](#available-options-4)
-    - [`permissionLevel`](#permissionlevel)
         - [Available Options](#available-options-5)
+    - [`permissionLevel`](#permissionlevel)
+        - [Available Options](#available-options-6)
 - [History](#history)
 
 # List of Options
@@ -62,6 +64,20 @@ completions for the corresponding data of the vanilla datapack will be provided.
 
 - `true`: (Default) Enable.
 - `false`: Disable.
+
+## `detectionDepth`
+
+The language server detects recursively to see if there is a `pack.mcmeta` file and a `data` folder so that it can
+tell if a folder is a data pack. By changing the value of this config, you can alter the data pack detection depth
+of the language server. Note that higher values require more time to check and might reduce the performance.
+
+By setting a value greater than or equal to `1`, you can open the `.minecraft/saves/<save name>/datapacks` folder
+directly in your editor and enjoy editing all data packs within it instead of having all data packs added to the
+workspace manually.
+
+### Available options
+
+- Any integer. Defaults to `1`.
 
 ## `exclude`
 
