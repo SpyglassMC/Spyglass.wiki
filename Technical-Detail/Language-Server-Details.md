@@ -82,7 +82,7 @@ The language server protocol consists of a number of capabilities. Here's a list
 - ✅ Watch files
     - ✅ [`workspace/didChangeWatchedFiles`](https://microsoft.github.io/language-server-protocol/specifications/specification-current/#workspace_didChangeWatchedFiles)
     - ⚠️ Here is a list of files that _should_ be watched; glob patterns are relative from the root of workspace folders.
-        - `**/data/**/*.{json,mcfunction}`: Should trigger create event, change event, and delete event.
+        - `**/data/**/*.{json,mcfunction,nbt}`: Should trigger create event, change event, and delete event.
         - `**/{data,pack.mcmeta}`: Should trigger create event and delete event. When events for these entries are received, the language server will start re-detecting data packs. The client _should not_ send change events for these entries, otherwise it would make the language server laggy.
 - ✅ Workspace
     - ✅ Multi-root workspace.
@@ -159,3 +159,4 @@ If the client indicates that it supports the `workspace/configuration` request, 
 | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | ?                                                                                      | ?                                                                                                                                                                                              |
 | [3.0.0](https://github.com/SPGoding/datapack-language-server/wiki/Release-Notes-3.0.0) | Supported `textDocument/declaration` request on server.<br>Both `storagePath` and `globalStoragePath` are no longer required in the initialization options.<br>Added `localeCode` and `customCapabilities` initialization options.<br>The prefix for custom messages is changed from `datapackLanguageServer/` to `spgoding/datapack/`. |
+| [3.0.1](https://github.com/SPGoding/datapack-language-server/wiki/Release-Notes-3.0.0) | Files with the `.nbt` extension should also be watched on client. |

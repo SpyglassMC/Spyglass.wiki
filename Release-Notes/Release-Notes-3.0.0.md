@@ -1,7 +1,9 @@
-- [Datapack Language Server 3.0.0](#datapack-language-server-300)
-- [💥 Breaking Changes](#-breaking-changes)
+- [🔷 Data-pack Language Server 3.0.1](#-data-pack-language-server-301)
+- [🐛 Bugfixes in 3.0.1](#-bugfixes-in-301)
+- [🔷 Data-pack Language Server 3.0.0](#-data-pack-language-server-300)
+- [💥 Breaking Changes in 3.0.0](#-breaking-changes-in-300)
   - [Programming](#programming)
-- [✨ Features](#-features)
+- [✨ Features in 3.0.0](#-features-in-300)
   - [Renaming](#renaming)
   - [Programming](#programming-1)
     - [Initialization Options](#initialization-options)
@@ -44,20 +46,37 @@
       - [Default](#default-1)
       - [Enabled](#enabled)
   - [Diagnostics](#diagnostics)
-- [🌐 Localizations](#-localizations)
-- [⚡ Performance](#-performance)
-- [🐛 Bugfixes](#-bugfixes)
-- [♻ Refactors](#-refactors)
+- [🌐 Localizations in 3.0.0](#-localizations-in-300)
+- [⚡ Performance in 3.0.0](#-performance-in-300)
+- [🐛 Bugfixes in 3.0.0](#-bugfixes-in-300)
+- [♻ Refactors in 3.0.0](#-refactors-in-300)
 - [🕙 Future Plans](#-future-plans)
 - [💛 Thank You](#-thank-you)
   - [Looking to contribute?](#looking-to-contribute)
 
-# Datapack Language Server 3.0.0
+# 🔷 Data-pack Language Server 3.0.1
+
+This version fixed some bugs.
+
+# 🐛 Bugfixes in 3.0.1
+
+Notable fixes:
+
+- [#652](https://github.com/SPGoding/datapack-language-server/issues/652) - No completions for custom dimensions in `/execute in`
+- [#653](https://github.com/SPGoding/datapack-language-server/issues/653) - Shows obsolete diagnostics when the cache is updated.
+- [#654](https://github.com/SPGoding/datapack-language-server/issues/654) - Wrong validations for nbtdoc's `minecraft:structure` registry.
+- [#655](https://github.com/SPGoding/datapack-language-server/issues/655) - No support for worldgen noise settings.
+- [#656](https://github.com/SPGoding/datapack-language-server/issues/656) - No support for standalone mcfunctions.
+- Several cache updating bugs about renaming.
+
+See all known 6 bugs that were fixed in 3.0.1: [query](https://github.com/SPGoding/datapack-language-server/issues?q=is%3Aissue+milestone%3A%22Release+3.0.1%22+label%3A%22%F0%9F%90%9B+bug%22+).
+
+# 🔷 Data-pack Language Server 3.0.0
 
 This is the largest update to the language server throughout the history. Tons of handy features have been added.
 You should really [sponsor](https://github.com/sponsors/SPGoding) me to support this project. Well, perhaps.
 
-# 💥 Breaking Changes
+# 💥 Breaking Changes in 3.0.0
 
 ## Programming
 
@@ -65,7 +84,7 @@ The underlying API structure has been completely re-designed. Now the `DatapackL
 as the public API of this package, _any_ other exported classes/variables/functions are _not_ considered as stable
 API and are subject to change in _any_ versions.
 
-# ✨ Features
+# ✨ Features in 3.0.0
 
 ## Renaming
 
@@ -501,7 +520,7 @@ that don't have the required amount of tags in it.
 
 - The language server now provides warnings when there are too many blocks affected by the `/clone` or `/fill` command.
 
-# 🌐 Localizations
+# 🌐 Localizations in 3.0.0
 
 ![](https://l10n.spgoding.com/widgets/datapack-helper-plus/-/language-server/multi-auto.svg)
 
@@ -509,7 +528,7 @@ that don't have the required amount of tags in it.
 - Translations for German, Japanese, and Chinese (Simplified) are updated to 100%.
 - Translations for Italian are updated to 90%.
 
-# ⚡ Performance
+# ⚡ Performance in 3.0.0
 
 - The initialization process of the language server is now 100% asynchrouns and no longer blocks the requests from 
 the client, which means you can use all the features right after you launch the server. No more "Loading..." prompts!
@@ -520,7 +539,7 @@ the client, which means you can use all the features right after you launch the 
 
 \* The data isn't accurate as I only tested it once.
 
-# 🐛 Bugfixes
+# 🐛 Bugfixes in 3.0.0
 
 Notable fixes:
 
@@ -529,9 +548,9 @@ Notable fixes:
 - [#606](https://github.com/SPGoding/datapack-language-server/issues/606) - Missing `minecraft:empty` loot table
 - Not supporting Sublime Text 3 because of how it handles URIs.
 
-See all known 21 bugs that are fixed in 3.0.0: [query](https://github.com/SPGoding/datapack-language-server/issues?q=is%3Aissue+milestone%3A%22Release+3.0.0%22+label%3A%22%F0%9F%90%9B+bug%22+).
+See all known 21 bugs that were fixed in 3.0.0: [query](https://github.com/SPGoding/datapack-language-server/issues?q=is%3Aissue+milestone%3A%22Release+3.0.0%22+label%3A%22%F0%9F%90%9B+bug%22+).
 
-# ♻ Refactors
+# ♻ Refactors in 3.0.0
 
 - Changed completion logic from using `insertText` to using `textEdit`.
 - Moved all `./utils/handlers` to `./services`.
@@ -556,7 +575,7 @@ A big _thank you_ goes to these wonderful people! (sorted by the Unicode of name
 <table>
   <tr>
     <td align="center"><a href="https://github.com/Arcensoth"><img src="https://avatars2.githubusercontent.com/u/1885643?s=460&u=6c40bfd2701329a442810831d3a2cf954c8cf5de&v=4" width="64px;" alt=""/><br /><sub><b>Arcensoth</b></sub></a></td><td align="left"><a href="https://github.com/Arcensoth/mcdata" target="_blank" title="Dependency">⬆️ Maintains mcdata repository</a></td>
-    <td align="center"><a href="https://github.com/ChenCMD"><img src="https://avatars2.githubusercontent.com/u/46134240?s=460&u=ca934b86e5189ea9c598a51358571e777e21aa2f&v=4" width="64px;" alt=""/><br /><sub><b>ChenCMD</b></sub></a></td><td align="left"><a href="https://github.com/SPGoding/datapack-language-server/commits?author=ChenCMD" target="_blank" title="Localization">🌐 Japanese (ja)</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/410" target="_blank" title="Ideas, Planning, and Feedback">✨ #410</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/582" target="_blank" title="Ideas, Planning, and Feedback">✨ #582</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/534" target="_blank" title="Bug reports">🐛 #534</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/589" target="_blank" title="Bug reports">🐛 #589</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/590" target="_blank" title="Bug reports">🐛 #590</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/591" target="_blank" title="Bug reports">🐛 #591</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/603" target="_blank" title="Bug reports">🐛 #603</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/604" target="_blank" title="Bug reports">🐛 #604</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/630" target="_blank" title="Bug reports">🐛 #630</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/631" target="_blank" title="Bug reports">🐛 #631</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/606" target="_blank" title="Bug reports">🐛 #606</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/638" target="_blank" title="Bug reports">🐛 #638</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/642" target="_blank" title="Bug reports">🐛 #642</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/643" target="_blank" title="Bug reports">🐛 #643</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/644" target="_blank" title="Bug reports">🐛 #644</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/650" target="_blank" title="Bug reports">🐛 #650</a></td>
+    <td align="center"><a href="https://github.com/ChenCMD"><img src="https://avatars2.githubusercontent.com/u/46134240?s=460&u=ca934b86e5189ea9c598a51358571e777e21aa2f&v=4" width="64px;" alt=""/><br /><sub><b>ChenCMD</b></sub></a></td><td align="left"><a href="https://github.com/SPGoding/datapack-language-server/commits?author=ChenCMD" target="_blank" title="Localization">🌐 Japanese (ja)</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/410" target="_blank" title="Ideas, Planning, and Feedback">✨ #410</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/582" target="_blank" title="Ideas, Planning, and Feedback">✨ #582</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/421" target="_blank" title="Bug reports">🐛 #421</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/534" target="_blank" title="Bug reports">🐛 #534</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/589" target="_blank" title="Bug reports">🐛 #589</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/590" target="_blank" title="Bug reports">🐛 #590</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/591" target="_blank" title="Bug reports">🐛 #591</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/603" target="_blank" title="Bug reports">🐛 #603</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/604" target="_blank" title="Bug reports">🐛 #604</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/630" target="_blank" title="Bug reports">🐛 #630</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/631" target="_blank" title="Bug reports">🐛 #631</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/606" target="_blank" title="Bug reports">🐛 #606</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/638" target="_blank" title="Bug reports">🐛 #638</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/642" target="_blank" title="Bug reports">🐛 #642</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/643" target="_blank" title="Bug reports">🐛 #643</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/644" target="_blank" title="Bug reports">🐛 #644</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/650" target="_blank" title="Bug reports">🐛 #650</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/656" target="_blank" title="Bug reports">🐛 #656</a></td>
   </tr>
   <tr>
     <td align="center"><a href="https://github.com/Ghoulboy78"><img src="https://avatars1.githubusercontent.com/u/53367549?s=460&v=4" width="64px;" alt=""/><br /><sub><b>Ghoulboy</b></sub></a></td><td align="left"><a href="https://github.com/SPGoding/datapack-language-server/commits?author=Ghoulboy78" target="_blank" title="Localization">🌐 Italian (it)</a></td>
@@ -564,14 +583,14 @@ A big _thank you_ goes to these wonderful people! (sorted by the Unicode of name
   </tr>
   <tr>
     <td align="center"><a href="https://github.com/misode"><img src="https://avatars1.githubusercontent.com/u/17352009?s=460&u=2813225036a78ea0c585fa5f9150d448c3a8ff8e&v=4" width="64px;" alt=""/><br /><sub><b>Misode</b></sub></a></td><td align="left"><a href="https://github.com/misode/minecraft-schemas" target="_blank" title="Dependency">⬆️ Maintains minecraft-schemas repository</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/445" target="_blank" title="Ideas, Planning, and Feedback">✨ #445</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/592" target="_blank" title="Bug reports">🐛 #592</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/593" target="_blank" title="Bug reports">🐛 #593</a></td>
-    <td align="center"><a href="https://github.com/NeunEinser"><img src="https://avatars3.githubusercontent.com/u/12124394?s=460&v=4" width="64px;" alt=""/><br /><sub><b>NeunEinser</b></sub></a></td><td align="left"><a href="https://github.com/SPGoding/datapack-language-server/commits?author=NeunEinser" target="_blank" title="Localization">🌐 German (de)</a></td>
+    <td align="center"><a href="https://github.com/NeunEinser"><img src="https://avatars3.githubusercontent.com/u/12124394?s=460&v=4" width="64px;" alt=""/><br /><sub><b>NeunEinser</b></sub></a></td><td align="left"><a href="https://github.com/SPGoding/datapack-language-server/commits?author=NeunEinser" target="_blank" title="Localization">🌐 German (de)</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/652" target="_blank" title="Bug reports">🐛 #652</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/653" target="_blank" title="Bug reports">🐛 #653</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/654" target="_blank" title="Bug reports">🐛 #654</a></td>
   </tr>
   <tr>
     <td align="center"><a href="https://github.com/Yurihaia"><img src="https://avatars3.githubusercontent.com/u/17830663?s=400&u=4959d74e027642f5a207dcd5e112005c5932b844&v=4" width="64px;" alt=""/><br /><sub><b>Yurihaia</b></sub></a></td><td align="left"><a href="https://github.com/Yurihaia/mc-nbtdoc" target="_blank" title="Dependency">⬆️ Maintains mc-nbtdoc repository</a></td>
     <td align="center"><a href="https://www.mcbbs.net/home.php?mod=space&uid=10240"><img src="https://www.mcbbs.net/uc_server/avatar.php?uid=10240&size=middle" width="64px;" alt=""/><br /><sub><b>kakagRou</b></sub></a></td><td align="left"><a href="https://github.com/sponsors/SPGoding" target="_blank" title="Financial support">☕ Coffee</a></td>
   </tr>
   <tr>
-    <td align="center"><a href="https://github.com/lakejason0"><img src="https://avatars1.githubusercontent.com/u/36039861?s=460&v=4" width="64px;" alt=""/><br /><sub><b>lakejason0</b></sub></a></td><td align="left"><a href="https://github.com/SPGoding/datapack-language-server/commits?author=lakejason0" target="_blank" title="Localization">🌐 Chinese (Traditional) (zh-tw)</a></td>
+    <td align="center"><a href="https://github.com/lakejason0"><img src="https://avatars1.githubusercontent.com/u/36039861?s=460&v=4" width="64px;" alt=""/><br /><sub><b>lakejason0</b></sub></a></td><td align="left"><a href="https://github.com/SPGoding/datapack-language-server/commits?author=lakejason0" target="_blank" title="Localization">🌐 Chinese (Traditional) (zh-tw)</a><br><a href="https://github.com/SPGoding/datapack-language-server/issues/655" target="_blank" title="Bug reports">🐛 #655</a></td>
     <td align="center"><a href="https://github.com/mathaym25"><img src="https://avatars2.githubusercontent.com/u/35702771?s=460&u=393d01acff13df6e83beb953bd6f916f514f5141&v=4" width="64px;" alt=""/><br /><sub><b>mathaym25</b></sub></a></td><td align="left"><a href="https://github.com/SPGoding/datapack-language-server/issues/434" target="_blank" title="Bug reports">🐛 #434</a></td>
   </tr>
   <tr>
@@ -579,7 +598,7 @@ A big _thank you_ goes to these wonderful people! (sorted by the Unicode of name
   </tr>
 </table>
 
-<!-- markdownlint-enable -->
+<!-- markdownlint-restore -->
 <!-- prettier-ignore-end -->
 <!-- ALL-CONTRIBUTORS-LIST:END -->
 
