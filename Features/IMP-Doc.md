@@ -17,6 +17,8 @@ cover the things that you should know when using IMP-Doc in DHP.
 
 # DHP's Implementation
 
+You can use MarkDown syntax in descriptions within IMP-Doc.
+
 ## Annotations
 
 Most of the annotations in IMP-Doc haven't gotten a special meaning in DHP yet. We will provide support for them 
