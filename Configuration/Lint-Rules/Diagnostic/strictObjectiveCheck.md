@@ -16,7 +16,7 @@ Show diagnostics for scoreboard objectives that haven't been defined in the work
 }
 ```
 
-## Disabled
+## Enabled
 
 ```json
 {

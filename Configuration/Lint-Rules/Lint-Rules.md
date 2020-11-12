@@ -103,6 +103,7 @@ Alternatively, you can set the whole rule to `null` to disable it.
 - ⚠️ [`strictPotionCheck`](strictPotionCheck)
 - ⚠️ [`strictPredicateCheck`](strictPredicateCheck) 🛠️
 - ⚠️ [`strictRecipeCheck`](strictRecipeCheck) 🛠️
+- ⚠️ [`strictScoreHolderCheck`](strictScoreHolderCheck)
 - ⚠️ [`strictSoundEventCheck`](strictSoundEventCheck)
 - ⚠️ [`strictStorageCheck`](strictStorageCheck)
 - ⚠️ [`strictTagCheck`](strictTagCheck)
