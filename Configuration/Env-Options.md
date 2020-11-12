@@ -18,10 +18,12 @@ which are put under the `datapack.env.*` config section.
         - [Example](#example)
     - [`include`](#include)
         - [Example](#example-1)
+    - [`jsonVersion`](#jsonversion)
+        - [Available options](#available-options-6)
     - [`language`](#language)
-        - [Available Options](#available-options-6)
-    - [`permissionLevel`](#permissionlevel)
         - [Available Options](#available-options-7)
+    - [`permissionLevel`](#permissionlevel)
+        - [Available Options](#available-options-8)
 - [History](#history)
 
 # List of Options
@@ -32,8 +34,8 @@ The command syntax version for this project.
 
 ### Available options
 
-- `"1.17"`: (Default) For the latest [_Minecraft: Java Edition_ 1.17](https://minecraft.gamepedia.com/Java_Edition_1.17) snapshot.
-- `"1.16"`: For [_Minecraft: Java Edition_ 1.16.4](https://minecraft.gamepedia.com/Java_Edition_1.16.4).
+- `"1.17"`: For the latest [_Minecraft: Java Edition_ 1.17](https://minecraft.gamepedia.com/Java_Edition_1.17) snapshot.
+- `"1.16"`: (Default) For [_Minecraft: Java Edition_ 1.16.4](https://minecraft.gamepedia.com/Java_Edition_1.16.4).
 - `"1.15"`: For [_Minecraft: Java Edition_ 1.15.2](https://minecraft.gamepedia.com/Java_Edition_1.15.2).
 
 ## `dataSource`
@@ -53,8 +55,8 @@ The completion data version for this project. This option affects completions fo
 
 ### Available options
 
-- `"Latest snapshot"`: (Default) Case-insensitive. Use the latest snapshot.
-- `"Latest release"`: Case-insensitive. Use the latest release.
+- `"Latest snapshot"`: Case-insensitive. Use the latest snapshot.
+- `"Latest release"`: (Default) Case-insensitive. Use the latest release.
 - Any other version identities in [the version manifest](https://launchermeta.mojang.com/mc/game/version_manifest.json) 
   that were released after [_Minecraft: Java Edition_ `19w40a`](https://minecraft.gamepedia.com/Java_Edition_19w40a).
 
@@ -144,6 +146,15 @@ This will make the language server not validate any `mcfunction` files under the
 `data/spgoding/functions/generated/` directory, except 
 `data/spgoding/functions/generated/special.mcfunction`.
 
+## `jsonVersion`
+
+The version of the JSON schemas. Only major versions are available.
+
+### Available options
+
+- `"1.17"`: For the latest [_Minecraft: Java Edition_ 1.17](https://minecraft.gamepedia.com/Java_Edition_1.17) snapshot.
+- `"1.16"`: (Default) For [_Minecraft: Java Edition_ 1.16.4](https://minecraft.gamepedia.com/Java_Edition_1.16.4).
+
 ## `language`
 
 The language in which the texts provided by the language server should be. 
@@ -173,4 +184,4 @@ or equal to the `function-permission-level` defined in your `server.properties`.
 | [1.13.5](https://github.com/SPGoding/datapack-language-server/releases/tag/v1.13.5)    | Added `dataVersion`.                                                                                 |
 | [2.0.0](https://github.com/SPGoding/datapack-language-server/wiki/Release-Notes-2.0.0) | Added `dataSource`, `dependsOnVanilla`, `exclude`, and `include`. Renamed `version` to `cmdVersion`. |
 | [2.1.0](https://github.com/SPGoding/datapack-language-server/wiki/Release-Notes-2.1.0) | Added `language`. |
-| [3.0.0](https://github.com/SPGoding/datapack-language-server/wiki/Release-Notes-3.0.0) | Added `defaultVisibility` and `detectionDepth`. |
+| [3.0.0](https://github.com/SPGoding/datapack-language-server/wiki/Release-Notes-3.0.0) | Added `defaultVisibility`, `detectionDepth`, and `jsonVersion`. |
