@@ -11,6 +11,7 @@
     - [Features Settings](Features-Settings)
     - [Lint Rules](Lint-Rules)
 - Release Notes
+    - [3.1.0](Release-Notes-3.1.0)
     - [3.0.0](Release-Notes-3.0.0)
     - [2.1.0](Release-Notes-2.1.0)
     - [2.0.1](Release-Notes-2.0.1)
