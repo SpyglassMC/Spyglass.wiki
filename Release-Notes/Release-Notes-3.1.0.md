@@ -1,10 +1,10 @@
 - [🔷 Data-pack Language Server 3.1.1](#-data-pack-language-server-311)
-  - [🐛 Bugfixes in 3.0.0](#-bugfixes-in-300)
+  - [🐛 Bugfixes in 3.1.1](#-bugfixes-in-311)
 - [🔷 Data-pack Language Server 3.1.0](#-data-pack-language-server-310)
   - [✨ Features in 3.1.0](#-features-in-310)
     - [Support for 1.17](#support-for-117)
     - [Other Features](#other-features)
-  - [🐛 Bugfixes in 3.0.0](#-bugfixes-in-300-1)
+  - [🐛 Bugfixes in 3.1.0](#-bugfixes-in-310)
   - [🕙 Future Plans](#-future-plans)
   - [💛 Thank You](#-thank-you)
   - [Looking to contribute?](#looking-to-contribute)
@@ -17,7 +17,7 @@ This version changed the default value of several [Env Options](Env-Options) to 
 - `dataVersion`: default value is changed from `Latest snapshot` to `Latest release`.
 - `jsonVersion`: default value is changed from `1.17` to `1.16`.
 
-## 🐛 Bugfixes in 3.0.0
+## 🐛 Bugfixes in 3.1.1
 
 See all known 4 bugs that were fixed in 3.1.1: [query](https://github.com/SPGoding/datapack-language-server/issues?q=is%3Aissue+milestone%3A%22Release+3.1.1%22+label%3A%22%F0%9F%90%9B+bug%22+).
 
@@ -38,7 +38,7 @@ new loot table functions, and [`/item` command](https://minecraft.gamepedia.com/
 - An error will be shown when your `mcfunction` files isn't in the correct directory (`data/<namespace>/functions/**/*.mcfunction`).
 - A new [code action](Code-Actions) is added to replace all `/replaceitem` commands with `/item ... replace` commands.
 
-## 🐛 Bugfixes in 3.0.0
+## 🐛 Bugfixes in 3.1.0
 
 See all known 3 bugs that were fixed in 3.1.0: [query](https://github.com/SPGoding/datapack-language-server/issues?q=is%3Aissue+milestone%3A%22Release+3.1.0%22+label%3A%22%F0%9F%90%9B+bug%22+).
 
