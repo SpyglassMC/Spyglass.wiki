@@ -12,9 +12,9 @@
 
 This version changed the default value of several [Env Options](Env-Options) to the latest release, instead of the latest snapshot:
 
-- `cmdVersion`: default value was changed from `1.17` to `1.16`.
-- `dataVersion`: default value was changed from `Latest snapshot` to `Latest release`.
-- `jsonVersion`: default value was changed from `1.17` to `1.16`.
+- `cmdVersion`: default value is changed from `1.17` to `1.16`.
+- `dataVersion`: default value is changed from `Latest snapshot` to `Latest release`.
+- `jsonVersion`: default value is changed from `1.17` to `1.16`.
 
 # 🔷 Data-pack Language Server 3.1.0
 
@@ -31,6 +31,7 @@ new loot table functions, and [`/item` command](https://minecraft.gamepedia.com/
 ### Other Features
 
 - An error will be shown when your `mcfunction` files isn't in the correct directory (`data/<namespace>/functions/**/*.mcfunction`).
+- A new [code action](Code-Actions) is added to replace all `/replaceitem` commands with `/item ... replace` commands.
 
 ## 🐛 Bugfixes in 3.0.0
 
