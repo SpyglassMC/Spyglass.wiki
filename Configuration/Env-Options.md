@@ -32,7 +32,8 @@ The command syntax version for this project.
 
 ### Available options
 
-- `"1.16"`: (Default) For the latest [_Minecraft: Java Edition_ 1.16](https://minecraft.gamepedia.com/Java_Edition_1.16) snapshot.
+- `"1.17"`: (Default) For the latest [_Minecraft: Java Edition_ 1.17](https://minecraft.gamepedia.com/Java_Edition_1.17) snapshot.
+- `"1.16"`: For [_Minecraft: Java Edition_ 1.16.4](https://minecraft.gamepedia.com/Java_Edition_1.16.4).
 - `"1.15"`: For [_Minecraft: Java Edition_ 1.15.2](https://minecraft.gamepedia.com/Java_Edition_1.15.2).
 
 ## `dataSource`

@@ -1,3 +1,4 @@
+- [🔷 Data-pack Language Server 3.1.0](#-data-pack-language-server-310)
 - [🔷 Data-pack Language Server 3.0.9](#-data-pack-language-server-309)
 - [🔷 Data-pack Language Server 3.0.8](#-data-pack-language-server-308)
 - [🔷 Data-pack Language Server 3.0.7](#-data-pack-language-server-307)
@@ -60,6 +61,10 @@
 - [🕙 Future Plans](#-future-plans)
 - [💛 Thank You](#-thank-you)
   - [Looking to contribute?](#looking-to-contribute)
+
+# 🔷 Data-pack Language Server 3.1.0
+
+See the [auto-generated changelog](https://github.com/SPGoding/datapack-language-server/releases/tag/v3.1.0).
 
 # 🔷 Data-pack Language Server 3.0.9
 
