@@ -70,7 +70,7 @@ Also, there are some drawbacks of the semantic coloring provided by the language
 - The language server doesn't provide coloring for text components, while Arcensoth's [language-mcfunction](https://github.com/Arcensoth/language-mcfunction) does. This is because the server uses VS Code's [vscode-json-languageservice](https://www.npmjs.com/package/vscode-json-languageservice) package to provide completions and validations for text components, which doesn't support semantic coloring.
 - The language server doesn't provide coloring for punctuations, like the brackets and commas in entity selectors, while Arcensoth's [language-mcfunction](https://github.com/Arcensoth/language-mcfunction) does.
 
-### Q: I'm using VS Code. Can I custom the colors? They are ugly!
+### Q: I'm using VS Code. Can I customize the colors? They are ugly!
 
 Yes, for sure! In fact the language server doesn't provide any actual _colors_; it only provides several semantic _tokens_ that will be interpreted to different colors by your theme in VS Code.
 
