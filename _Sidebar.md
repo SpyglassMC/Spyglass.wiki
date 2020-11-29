@@ -23,6 +23,3 @@
     - [Locale Codes](Locale-Codes)
     - [Plugins](Plugins)
     - [Semantic Tokens](Semantic-Tokens)
-- About
-    - [Contact SPGoding](Contact-SPGoding)
-    - [Privacy Policy](Privacy-Policy)
